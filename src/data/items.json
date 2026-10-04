@@ -5,7 +5,7 @@
     "itemName": "Craft IPA",
     "itemPrice": 12.5,
     "alcoholPercentage": 6.5,
-    "units": "Can",
+    "units": "Bottle",
     "stock": 0,
     "comments": "Local brewery favorite"
   },
