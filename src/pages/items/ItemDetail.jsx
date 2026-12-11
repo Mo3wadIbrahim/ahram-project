@@ -2,6 +2,10 @@ import { useSelector } from 'react-redux';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Edit2, Package } from 'lucide-react';
 
+function isNumericValue(val) {
+  return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
+}
+
 export default function ItemDetail() {
   const { id } = useParams();
   const item = useSelector(state => state.items.data.find(i => i.id === id));
@@ -39,19 +43,25 @@ export default function ItemDetail() {
           <dl className="sm:divide-y sm:divide-gray-200">
             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
               <dt className="text-sm font-medium text-gray-500">Price</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${Number(item.itemPrice).toFixed(2)}</dd>
+              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                {isNumericValue(item.itemPrice) ? `$${Number(item.itemPrice).toFixed(2)}` : 'missing'}
+              </dd>
             </div>
             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
               <dt className="text-sm font-medium text-gray-500">Units</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{item.units}</dd>
+              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                {isNumericValue(item.units) ? item.units : 'missing'}
+              </dd>
             </div>
             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
               <dt className="text-sm font-medium text-gray-500">Alcohol Percentage</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{item.alcoholPercentage}%</dd>
+              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                {isNumericValue(item.alcoholPercentage) ? `${item.alcoholPercentage}%` : 'missing'}
+              </dd>
             </div>
             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
               <dt className="text-sm font-medium text-gray-500">Comments</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{item.comments || 'N/A'}</dd>
+              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{item.comments || 'missing'}</dd>
             </div>
           </dl>
         </div>

@@ -4,6 +4,10 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { addItem, updateItem } from '../../redux/slices/itemsSlice';
 import { ArrowLeft, Save } from 'lucide-react';
 
+function fromStoredField(val) {
+  return val === 'missing' || val == null ? '' : val;
+}
+
 function getInitialItemState(existingItem) {
   if (!existingItem) {
     return {
@@ -16,12 +20,12 @@ function getInitialItemState(existingItem) {
     };
   }
   return {
-    itemCode: existingItem.itemCode ?? '',
-    itemName: existingItem.itemName ?? '',
-    itemPrice: existingItem.itemPrice ?? '',
-    alcoholPercentage: existingItem.alcoholPercentage ?? '',
-    units: existingItem.units ?? '',
-    comments: existingItem.comments ?? ''
+    itemCode: fromStoredField(existingItem.itemCode),
+    itemName: fromStoredField(existingItem.itemName),
+    itemPrice: fromStoredField(existingItem.itemPrice),
+    alcoholPercentage: fromStoredField(existingItem.alcoholPercentage),
+    units: fromStoredField(existingItem.units),
+    comments: fromStoredField(existingItem.comments)
   };
 }
 
@@ -48,10 +52,19 @@ function ItemFormContent({ id }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const payload = {
+      itemCode: String(formData.itemCode).trim() || 'missing',
+      itemName: String(formData.itemName).trim() || 'missing',
+      itemPrice: formData.itemPrice === '' ? 'missing' : formData.itemPrice,
+      alcoholPercentage: formData.alcoholPercentage === '' ? 'missing' : formData.alcoholPercentage,
+      units: formData.units === '' ? 'missing' : formData.units,
+      comments: String(formData.comments).trim() || 'missing'
+    };
+
     if (isEdit) {
-      dispatch(updateItem({ ...formData, id }));
+      dispatch(updateItem({ ...payload, id }));
     } else {
-      dispatch(addItem({ ...formData, id: Date.now().toString() }));
+      dispatch(addItem({ ...payload, id: Date.now().toString() }));
     }
     navigate('/items');
   };
@@ -74,34 +87,34 @@ function ItemFormContent({ id }) {
           <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
             <div>
               <label className="block text-sm font-medium text-gray-700">Item Code</label>
-              <input type="text" name="itemCode" required value={formData.itemCode} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              <input type="text" name="itemCode" required placeholder="missing" value={formData.itemCode} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700">Item Name</label>
-              <input type="text" name="itemName" required value={formData.itemName} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              <input type="text" name="itemName" required placeholder="missing" value={formData.itemName} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
             </div>
 
             <div className="sm:col-span-2 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-3">
               <div>
                 <label className="block text-sm font-medium text-gray-700">Price ($)</label>
-                <input type="number" step="0.01" min="0" name="itemPrice" required value={formData.itemPrice} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                <input type="number" step="0.01" min="0" name="itemPrice" placeholder="missing" value={formData.itemPrice} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700">Units</label>
-                <input type="number" step="1" min="0" name="units" required value={formData.units} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                <input type="number" step="1" min="0" name="units" placeholder="missing" value={formData.units} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700">Alcohol %</label>
-                <input type="number" step="0.1" min="0" max="100" name="alcoholPercentage" required value={formData.alcoholPercentage} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+                <input type="number" step="0.1" min="0" max="100" name="alcoholPercentage" placeholder="missing" value={formData.alcoholPercentage} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
               </div>
             </div>
 
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700">Comments</label>
-              <textarea name="comments" rows={3} value={formData.comments} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+              <textarea name="comments" rows={3} placeholder="missing" value={formData.comments} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
             </div>
           </div>
 

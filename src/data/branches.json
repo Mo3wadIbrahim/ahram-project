@@ -1,42 +1,1872 @@
 [
   {
     "id": "1",
-    "branchName": "Downtown Store",
-    "address": "123 Main St, Cityville",
-    "area": ["Downtown", "West End"],
-    "minimumOrder": 50,
-    "workTime": "10:00 AM - 12:00 AM",
-    "deliveryFees": 5,
-    "comments": "Flagship store in the heart of the city",
-    "lat": 30.0444,
-    "lng": 31.2357,
+    "branchName": "Tanta 1 ( Pickup)",
+    "address": "B1 Mohamed Ghareeb st with( intersection) Said St - Front Of Michel Rubber — ب1 شارع محمد غريب تقاطع شارع سعيد امام ميشيل للاطارات",
+    "area": [
+      "Gharbiya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.788290486304376,
+    "lng": 31.0009329124149,
     "areaManager": {
-      "name": "name",
-      "number": "0128273864"
+      "name": "Essam Louise",
+      "number": "01206461916"
     },
     "regionalManager": {
-      "name": "name",
-      "number": "0128273864"
+      "name": "Ahmed Nada",
+      "number": "01286896650"
     }
   },
   {
     "id": "2",
-    "branchName": "Uptown Market",
-    "address": "456 High St, Cityville",
-    "area": ["Uptown", "North Side"],
-    "minimumOrder": 30,
-    "workTime": "08:00 AM - 10:00 PM",
-    "deliveryFees": 3,
-    "comments": "Smaller selection but faster delivery",
-    "lat": 30.0626,
-    "lng": 31.2497,
+    "branchName": "Tanta2 ( Delivery)",
+    "address": "35, El Khan, front of el mostfa for clothes — رقم 35 شارع الخان امام محل مصطفي للملابس",
+    "area": [
+      "Gharbiya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.785104447801316,
+    "lng": 31.0007515393046,
     "areaManager": {
-      "name": "name",
-      "number": "0128273864"
+      "name": "Essam Louise",
+      "number": "01206461916"
     },
     "regionalManager": {
-      "name": "name",
-      "number": "0128273864"
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "3",
+    "branchName": "Mahala 1 (became Pickup)",
+    "address": "25, 23 July St., New Mahalla. Near to 3 al nasya restaurant — رقم 25 شارع 23 يوليو بالقرب من مطعم ع الناصية",
+    "area": [
+      "Gharbiya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "8:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "became Pickup // from 8 to 2 AM",
+    "lat": 30.967325452312117,
+    "lng": 31.1651125722231,
+    "areaManager": {
+      "name": "Hazem Fahim",
+      "number": "01000010530"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "4",
+    "branchName": "Mahala 2( Pickup) closed",
+    "address": "30, Adel el-refaey, from Shokry El-kolty street, near to Haj Ahmed Restaurant — رقم 30 شارع محمد السرجاني- عادل الرفاعي- شكري القواطلي -بالقرب من مطعم الحاج أحمد",
+    "area": [
+      "Gharbiya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "closed",
+    "lat": 30.97688371573301,
+    "lng": 31.1718695640297,
+    "areaManager": {
+      "name": "Hazem Fahim",
+      "number": "01000010530"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "5",
+    "branchName": "Basyoun",
+    "address": "Omar Zafaan st, from 23 July St., Delta — شارع عمر زعفان من 23 يوليو . دلتا",
+    "area": [
+      "Gharbiya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.93963231505111,
+    "lng": 30.8175680895597,
+    "areaManager": {
+      "name": "Hazem Fahim",
+      "number": "01000010530"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "6",
+    "branchName": "سمنود",
+    "address": "Abouhtab st - Along Railroad Street, Samanoud",
+    "area": [
+      "Gharbiya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "غير موجود في درينكيز ستورز علي الموقع",
+    "lat": 30.962853037395394,
+    "lng": 31.2403111267882,
+    "areaManager": {
+      "name": "Hazem Fahim",
+      "number": "01000010530"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "7",
+    "branchName": "زقازيق 1",
+    "address": "Ezbet Abd El Masih, in front of the wholesale market - hay Moubark, El Zaqazik — اخر شارع فاروق . اول طريق الماركت الرئيسي",
+    "area": [
+      "El sharkya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.585732807637356,
+    "lng": 31.5154718906947,
+    "areaManager": {
+      "name": "Remon Eskander",
+      "number": "01225727460"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "8",
+    "branchName": "زقازيق 2",
+    "address": "Farok Street, hay Moubark, El Zaqazik",
+    "area": [
+      "El sharkya"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.581239643001723,
+    "lng": 31.5032749132713,
+    "areaManager": {
+      "name": "Remon Eskander",
+      "number": "01225727460"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "9",
+    "branchName": "اشمون",
+    "address": "Saad Zaghlol St, In front of the land of stadiums, Ashmoun, Menofia",
+    "area": [
+      "المنوفية"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Essam Louise",
+      "number": "01206461916"
+    },
+    "regionalManager": {
+      "name": "Ahmed Nada",
+      "number": "01286896650"
+    }
+  },
+  {
+    "id": "10",
+    "branchName": "New cairo store",
+    "address": "15 ST . Cairo — شارع 15 متفرع من الخليفة المطيعي خلف مجمع محاكم التجمع الخامس امام اولاد رجب",
+    "area": [
+      "New cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "11",
+    "branchName": "El Gouna",
+    "address": "El Gouna Resort - Tamr Henna Square Next To Supermarket Elmohandes, Gouna",
+    "area": [
+      "El Gouna"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Ihab Soliman",
+      "number": "01222853848"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "12",
+    "branchName": "Tarik el kora",
+    "address": "Tobaz village .sahl hashish road , in front of mirage bay",
+    "area": [
+      "Hurghada"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "فاروق مدير الفرع",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "13",
+    "branchName": "الاحياء",
+    "address": "Al Ahyaa, Al Ahyaa, Hurghada",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 27.322901568311707,
+    "lng": 33.6998833657185,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "14",
+    "branchName": "El kawthar // الكوثر",
+    "address": "Metro steet , beside orange — رقم 220 أ شارع مترو - امام محل المنزل للادوات المنزلية",
+    "area": [
+      "Hurghada"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "15",
+    "branchName": "El kornish",
+    "address": "Florenza resort , in front of El salam hospital — ارابيا",
+    "area": [
+      "Hurghada"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "01282000240 / يوسف مدير الفرع",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "16",
+    "branchName": "البيطاش 1 ( العجمي بيطاش )",
+    "address": "127, Betash, Agamy",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "17",
+    "branchName": "بيانكي",
+    "address": "El Bashawat building - El Karawan Street, Bianky",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "18",
+    "branchName": "الكيلو 21",
+    "address": "Shop 494, Kilo 20.5 Alex Matrooh St. Beside El-Omda Hotel, ElAmeria Central",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.08318730082336,
+    "lng": 29.7413389235546,
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "19",
+    "branchName": "الهانوفيل",
+    "address": "Kilo 17, Alex Matrouh St., In Front Of Bitco Factory, Dekhila",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "20",
+    "branchName": "النخيل",
+    "address": "Galal ElDin Sery St,. Before 6 October Gate, El Ameria",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "21",
+    "branchName": "البيطاش 3",
+    "address": "93 El Bitash Street-Kesm EL dekhela-Alexandria",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "22",
+    "branchName": "البيطاش 2",
+    "address": "920 El Bitash street-Bitash square - Kesm EL Dekhela",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.131476288768855,
+    "lng": 29.7798018742486,
+    "areaManager": {
+      "name": "Mina Yousef",
+      "number": "01228933033"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "23",
+    "branchName": "الدخيلة",
+    "address": "EL Adwy street-in front of Mohamed EL roby stores",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Samy Mansour",
+      "number": "01227261517"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "24",
+    "branchName": "خليل حمادة",
+    "address": "15, khalil hamada, Bahary",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "25",
+    "branchName": "العصافرة",
+    "address": "348, Gamal Abd El Naser, Asafra",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.271102445072255,
+    "lng": 30.0024535154357,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "26",
+    "branchName": "المعمورة (ارضية )",
+    "address": "Shop 11, El Souk El Togary (A) 527, El Nasr Street, Mamoura",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.2989804131429,
+    "lng": 30.0586215133505,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "27",
+    "branchName": "خالد بن الوليد ( ارضية )",
+    "address": "302, Khaled Ebn Elwaleed St., Miami",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.267004186275884,
+    "lng": 29.9894419142691,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "28",
+    "branchName": "سبورتنج ( ارضية )",
+    "address": "missing",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "29",
+    "branchName": "سيدي بشر 1 ( ارضية )",
+    "address": "15 Khalil hamada",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "30",
+    "branchName": "سيدي بشر 2 ( ارضية )",
+    "address": "شارع عقل باشا / سيدي بشر / قبلي ريال واي / المنتزة",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.251649135373665,
+    "lng": 29.9975984478718,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "31",
+    "branchName": "سيدي بشر 3 ( ارضية )",
+    "address": "Street 600-Sedi Beshr Kebly-El Montazah — شارع 600 سيدي بشر قبلي, المنتزة , بالقرب من مركز تجميل حكاية",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.253271660300353,
+    "lng": 29.999273589341,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "32",
+    "branchName": "ميامي 45 (ارضية )",
+    "address": "45 street-EL Asafra Kebly-El Montazah 2-Alexandria",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.26596333325163,
+    "lng": 30.0031289309961,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "33",
+    "branchName": "سيوف / السيوف (ارضية )",
+    "address": "Mohamed Aref St., Off Mohamed Amin Hassouna, El Seyouf Shamaa Awal",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "34",
+    "branchName": "ديونس",
+    "address": "Shop 8 - Block 2, Dunes Resort, KIlo 148 - Alex / Marsa Matrouh Desert Road",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "35",
+    "branchName": "ماربيلا الساحل الشمالي",
+    "address": "محل 1 السوق التجاري . قرية ماربيلا . الكيلو 68 . مرسي مطروح",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.87171155354959,
+    "lng": 29.3451723372513,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "36",
+    "branchName": "مارينا",
+    "address": "missing",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "37",
+    "branchName": "سيستا",
+    "address": "Gate 5, Marina Alamain, Siest Hotel",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "38",
+    "branchName": "ماراقيا / مراقية",
+    "address": "Shop 12, Building 9, First Area, Marakia Village , Marakia",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.941886224966503,
+    "lng": 29.4897844665192,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "39",
+    "branchName": "سيدي عبد الرحمن",
+    "address": "Stella Sedi Abdel Rahman , Kilo 127 , Alex Matroo",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "40",
+    "branchName": "Biancy north coast",
+    "address": "missing",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "41",
+    "branchName": "راغب باشا",
+    "address": "10, Mohamed Nosihy, Ragheb Basha",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Samy Mansour",
+      "number": "01227261517"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "42",
+    "branchName": "Misr Station",
+    "address": "22, Elmerghany St (El Sheikh Salama Hegazy Street)., El-Atareen",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Shawky Ibrahim",
+      "number": "01222744620"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "43",
+    "branchName": "الحضرة / حضرة",
+    "address": "2, Mansheyet Elnozha St (Bab El Lemon Street), Hadara",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Samy Mansour",
+      "number": "01227261517"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "44",
+    "branchName": "الابراهيمية / ابرهيمية",
+    "address": "115, Port Said St., Al Ibrahimeyah",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Shawky Ibrahim",
+      "number": "01222744620"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "45",
+    "branchName": "La gateh",
+    "address": "19, Ben Zoheir St (Omar Zaafan Street), Ibrahimia",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Walid Bebers",
+      "number": "01283822281"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "46",
+    "branchName": "رشدي",
+    "address": "Intersection Tanis Street with Delta Road - Sporting - Alexandria",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Shawky Ibrahim",
+      "number": "01222744620"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "47",
+    "branchName": "الاسكندراني",
+    "address": "17 Zedan ST , Mohrm bek — رقم 17 شارع زيدان , محرم بيك , بجوار اوريجينال للحدايد والبويات",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.188959458344222,
+    "lng": 29.9105093580044,
+    "areaManager": {
+      "name": "Samy Mansour",
+      "number": "01227261517"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "48",
+    "branchName": "الرمل / رمل",
+    "address": "1 Gamal El Din Yassin Street in front of the Chambber of Commerce",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Walid Bebers",
+      "number": "01283822281"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "49",
+    "branchName": "كامب شيزار",
+    "address": "45 Omar Lotfy St, Camp Shezar",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.21281071545366,
+    "lng": 29.9229053759033,
+    "areaManager": {
+      "name": "Shawky Ibrahim",
+      "number": "01222744620"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "50",
+    "branchName": "الشاطبي",
+    "address": "40, Mohamed Shafeek Ghorbal, El Geish Road, EL Shatby",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Shawky Ibrahim",
+      "number": "01222744620"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "51",
+    "branchName": "كفر عبدة",
+    "address": "Ahmed abd Elaziz St, - Saint Giyn Street",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 31.22466732826997,
+    "lng": 29.952915406014,
+    "areaManager": {
+      "name": "Walid Bebers",
+      "number": "01283822281"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "52",
+    "branchName": "ورديان / الورديان",
+    "address": "192شارع الامان . القباري . مينا البصل",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Samy Mansour",
+      "number": "01227261517"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "53",
+    "branchName": "بحري",
+    "address": "53شارع الحجاري . زاوية الوردانية . بحري",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Walid Bebers",
+      "number": "01283822281"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "54",
+    "branchName": "سموحة",
+    "address": "missing",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Shawky Ibrahim",
+      "number": "01222744620"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "55",
+    "branchName": "سيدي جابر",
+    "address": "missing",
+    "area": [
+      "Alexandria"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": "missing",
+    "lng": "missing",
+    "areaManager": {
+      "name": "Samy Mansour",
+      "number": "01227261517"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "56",
+    "branchName": "مارينا 2",
+    "address": "missing",
+    "area": [
+      "North Coast"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.831281753098377,
+    "lng": 28.9661717345751,
+    "areaManager": {
+      "name": "Nashaat Boshra",
+      "number": "01009547055"
+    },
+    "regionalManager": {
+      "name": "Amir Mounir",
+      "number": "01220121231"
+    }
+  },
+  {
+    "id": "57",
+    "branchName": "فيصل",
+    "address": "6 Aly Effat street (El Rashah Street) - off Osama Abou Emira street - Hassan Mohamed, Faisal",
+    "area": [
+      "Giza"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "24 hours",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.069674086418388,
+    "lng": 31.3211500980519,
+    "areaManager": {
+      "name": "Hany Sobhy",
+      "number": "01228077337"
+    },
+    "regionalManager": {
+      "name": "Emad Ezzat",
+      "number": "01113204020"
+    }
+  },
+  {
+    "id": "58",
+    "branchName": "بولاق",
+    "address": "1, Orkoba Str, 6 October square with Nahya St, Boulak",
+    "area": [
+      "Giza"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 6:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.044126323280025,
+    "lng": 31.1644074368578,
+    "areaManager": {
+      "name": "Hany Sobhy",
+      "number": "01228077337"
+    },
+    "regionalManager": {
+      "name": "Emad Ezzat",
+      "number": "01113204020"
+    }
+  },
+  {
+    "id": "59",
+    "branchName": "امبابة بيرة فقط ( امبابة 1 )",
+    "address": "62 A, El Mehata Street, Embaba — 62 أ شارع المحطة بجوار قسم امبابة",
+    "area": [
+      "Giza"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.0757783355888,
+    "lng": 31.2218959630797,
+    "areaManager": {
+      "name": "Ramy Moheb",
+      "number": "01226953325"
+    },
+    "regionalManager": {
+      "name": "Emad Ezzat",
+      "number": "01113204020"
+    }
+  },
+  {
+    "id": "60",
+    "branchName": "جامعة الدول",
+    "address": "75, Gamet El Dewal St., Gamet el dewal, Mohandseen",
+    "area": [
+      "Giza"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "24 hours",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.045509136994504,
+    "lng": 31.1938077229335,
+    "areaManager": {
+      "name": "Ramy Moheb",
+      "number": "01226953325"
+    },
+    "regionalManager": {
+      "name": "Emad Ezzat",
+      "number": "01113204020"
+    }
+  },
+  {
+    "id": "61",
+    "branchName": "سفنكس",
+    "address": "162 A, 26 July St., Agouza",
+    "area": [
+      "Giza"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "24 hours",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.052504055518813,
+    "lng": 31.2419084505928,
+    "areaManager": {
+      "name": "Ramy Moheb",
+      "number": "01226953325"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "62",
+    "branchName": "امبابة 2 ( بيرة فقط )",
+    "address": "Doctor Mohammed Moheb Zaki St, Madinet Al Ommal",
+    "area": [
+      "Giza"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.078479388523693,
+    "lng": 31.2187081231011,
+    "areaManager": {
+      "name": "Ramy Moheb",
+      "number": "01226953325"
+    },
+    "regionalManager": {
+      "name": "Emad Ezzat",
+      "number": "01113204020"
+    }
+  },
+  {
+    "id": "63",
+    "branchName": "مدينة نصر",
+    "address": "6 , Ebn Fadlan St. , El Tawfik Building",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.069559019345473,
+    "lng": 31.3206897242964,
+    "areaManager": {
+      "name": "Ashrf Gamal",
+      "number": "01222220842"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "64",
+    "branchName": "شبرا 1",
+    "address": "26, Masarra St., Shoubra — مبني 26 شارع مسره - امام كازيون",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.07314212765534,
+    "lng": 31.2430062888587,
+    "areaManager": {
+      "name": "George Saber",
+      "number": "0122220846"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "65",
+    "branchName": "المعادي 9",
+    "address": "2, 9 Street. - Eltawfeek building, Maadi — شارع 9 امام جورمية الفرع الصغير",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "8:00 AM - 1:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 29.959024361511915,
+    "lng": 31.2605796108859,
+    "areaManager": {
+      "name": "Hany Naseef",
+      "number": "01223665445"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "66",
+    "branchName": "معادي تورا / طرة",
+    "address": "26 , Magra EL Sail St. - Misr Helwan Agriculture Road, Maadi",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 1:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 29.96391288261396,
+    "lng": 31.2492842043786,
+    "areaManager": {
+      "name": "Hany Naseef",
+      "number": "01223665445"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "67",
+    "branchName": "المعادي 10",
+    "address": "84, Street 9, Maadi",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 29.958913634998456,
+    "lng": 31.2605626575001,
+    "areaManager": {
+      "name": "Hany Naseef",
+      "number": "01223665445"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "68",
+    "branchName": "مسرة 1",
+    "address": "1, Ahmed radwan Street, helwan",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.073387023067788,
+    "lng": 31.2415779011867,
+    "areaManager": {
+      "name": "Hany Naseef",
+      "number": "01223665445"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "69",
+    "branchName": "الزمالك (توصيل )",
+    "address": "157 , 26th July St.",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.053440742873484,
+    "lng": 31.2391970812559,
+    "areaManager": {
+      "name": "Maged Noshy",
+      "number": "01208437772"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "70",
+    "branchName": "سليمان باشا ( توصيل )",
+    "address": "41 , Talaat Harb Sq. , Down Town",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.052474756757114,
+    "lng": 31.2418394651723,
+    "areaManager": {
+      "name": "Maged Noshy",
+      "number": "01208437772"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "71",
+    "branchName": "لاظوغلي ( توصيل )",
+    "address": "26, Magles Elshaab St., El Saieda Zaynab",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.0389300136688,
+    "lng": 31.2416854723717,
+    "areaManager": {
+      "name": "Maged Noshy",
+      "number": "01208437772"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "72",
+    "branchName": "روكسي",
+    "address": "18 Demeshk St, Heliopolis",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.094868602859748,
+    "lng": 31.3231345789753,
+    "areaManager": {
+      "name": "Wheed Kamal",
+      "number": "01225741292"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "73",
+    "branchName": "دمشق",
+    "address": "10, Haroon El Rasheed, Roxy, Heliopolis",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.095135438884167,
+    "lng": 31.3264300630411,
+    "areaManager": {
+      "name": "Wheed Kamal",
+      "number": "01225741292"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "74",
+    "branchName": "الحجاز 2 توصيل",
+    "address": "188, Hegaz Street, Cairo / بجوار كافية ليالي الحجاز",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.115750081124848,
+    "lng": 31.3514781744633,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "75",
+    "branchName": "الخليفة / بولس ( توصيل )",
+    "address": "78, El Khalifa El Mamoon St., Heliopolis",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.0921676189995,
+    "lng": 31.3135015417688,
+    "areaManager": {
+      "name": "Wheed Kamal",
+      "number": "01225741292"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "76",
+    "branchName": "جسر السويس ( كوبري التجنيد )",
+    "address": "144 gesr el suez / masr el gedida",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.11655270074365,
+    "lng": 31.3364620264149,
+    "areaManager": {
+      "name": "Wheed Kamal",
+      "number": "01225741292"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "77",
+    "branchName": "مدينة نصر ( توصيل )",
+    "address": "6 , Ebn Fadlan St. , El Tawfik Building",
+    "area": [
+      "Cairo"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.069689740312953,
+    "lng": 31.3211694002598,
+    "areaManager": {
+      "name": "Ashrf Gamal",
+      "number": "01222220842"
+    },
+    "regionalManager": {
+      "name": "George Wafik",
+      "number": "01281052000"
+    }
+  },
+  {
+    "id": "78",
+    "branchName": "المعصرة / معصره1",
+    "address": "1 // شارع احمد رضوان ف ضهر الكنيسة",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "شغال",
+    "lat": 30.080645195883,
+    "lng": 31.2584665463981,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "79",
+    "branchName": "الفيوم 2 ( أرضية )",
+    "address": "شارع عدلي يكن متفرع من مصطفي كامل - امام حتيتة لرفاهية السيارات",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 29.304101916970573,
+    "lng": 30.8365811676828,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "80",
+    "branchName": "October",
+    "address": "مول ميلانو الحي الرابع - اكتوبر - ميدان الحصري - امام النيابة الاداريه",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "10:00 AM - 2:00 AM",
+    "deliveryFees": "missing",
+    "comments": "موعيد الفرع : من 10 ص حتي 2 ص",
+    "lat": 29.959029367676216,
+    "lng": 30.9300761959908,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "81",
+    "branchName": "helwan",
+    "address": "0 Omar Ibn Abd El-Aziz, Al Masaken Al Iktsadeyah, Helwan, Cairo",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 29.836833802216013,
+    "lng": 31.3388319301775,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "82",
+    "branchName": "فرع التجمع الجديد",
+    "address": "شارع ىالتسعين الجنوبي بالقرب من مطعم سدرة مول الياسمين",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.026404217433196,
+    "lng": 31.4658490860182,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "83",
+    "branchName": "حدايق الاهرام ستور",
+    "address": "شارع الثروة المعدنية بجوار توكيل Rivan",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 29.971026311256168,
+    "lng": 31.0995352107697,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "84",
+    "branchName": "فرع الاسماعيلية",
+    "address": "18, Teret El-Ismailia Street, Ezbet El-Bahtimy, Qalyubia",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 30.11317724012176,
+    "lng": 31.2520859699747,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
+    }
+  },
+  {
+    "id": "85",
+    "branchName": "فرع الاقصر",
+    "address": "15, Salah EL-Din st luxor City, Upper Egypt",
+    "area": [
+      "missing"
+    ],
+    "minimumOrder": "missing",
+    "workTime": "missing",
+    "deliveryFees": "missing",
+    "comments": "missing",
+    "lat": 25.695206829963627,
+    "lng": 32.6398047937038,
+    "areaManager": {
+      "name": "missing",
+      "number": "missing"
+    },
+    "regionalManager": {
+      "name": "missing",
+      "number": "missing"
     }
   }
 ]

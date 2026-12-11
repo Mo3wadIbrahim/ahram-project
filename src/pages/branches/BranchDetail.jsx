@@ -4,6 +4,10 @@ import { ArrowLeft, Edit2, Store, Phone } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
+function isNumericValue(val) {
+  return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
+}
+
 export default function BranchDetail() {
   const { id } = useParams();
   const branch = useSelector(state => state.branches.data.find(b => b.id === id));
@@ -12,7 +16,36 @@ export default function BranchDetail() {
     return <Navigate to="/stores" replace />;
   }
 
-  const hasLocation = branch.lat !== '' && branch.lat != null && branch.lng !== '' && branch.lng != null;
+  const latNum = Number(branch.lat);
+  const lngNum = Number(branch.lng);
+  const hasLocation =
+    branch.lat !== '' &&
+    branch.lat != null &&
+    branch.lat !== 'missing' &&
+    branch.lng !== '' &&
+    branch.lng != null &&
+    branch.lng !== 'missing' &&
+    Number.isFinite(latNum) &&
+    Number.isFinite(lngNum);
+
+  const renderManager = (manager) => {
+    if (!manager || (!manager.name || manager.name === 'missing')) {
+      return 'missing';
+    }
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="font-medium">{manager.name}</span>
+        {manager.number && manager.number !== 'missing' ? (
+          <a href={`tel:${manager.number}`} className="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-800">
+            <Phone className="w-3.5 h-3.5" />
+            {manager.number}
+          </a>
+        ) : (
+          <span className="text-gray-400 italic">missing</span>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -44,19 +77,23 @@ export default function BranchDetail() {
             <dl className="sm:divide-y sm:divide-gray-200">
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Address</dt>
-                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{branch.address}</dd>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{branch.address || 'missing'}</dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Work Time</dt>
-                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{branch.workTime}</dd>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{branch.workTime || 'missing'}</dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Minimum Order</dt>
-                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${Number(branch.minimumOrder).toFixed(2)}</dd>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                  {isNumericValue(branch.minimumOrder) ? `$${Number(branch.minimumOrder).toFixed(2)}` : 'missing'}
+                </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Delivery Fees</dt>
-                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${Number(branch.deliveryFees).toFixed(2)}</dd>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                  {isNumericValue(branch.deliveryFees) ? `$${Number(branch.deliveryFees).toFixed(2)}` : 'missing'}
+                </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Area</dt>
@@ -64,55 +101,36 @@ export default function BranchDetail() {
                   {branch.area?.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
                       {branch.area.map((loc, i) => (
-                        <span key={i} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                        <span
+                          key={i}
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            loc === 'missing' ? 'bg-gray-100 text-gray-500 italic' : 'bg-emerald-100 text-emerald-800'
+                          }`}
+                        >
                           {loc}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    'N/A'
+                    'missing'
                   )}
                 </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Area Manager</dt>
                 <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                  {branch.areaManager?.name ? (
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-medium">{branch.areaManager.name}</span>
-                      {branch.areaManager.number && (
-                        <a href={`tel:${branch.areaManager.number}`} className="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-800">
-                          <Phone className="w-3.5 h-3.5" />
-                          {branch.areaManager.number}
-                        </a>
-                      )}
-                    </div>
-                  ) : (
-                    'N/A'
-                  )}
+                  {renderManager(branch.areaManager)}
                 </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Regional Manager</dt>
                 <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                  {branch.regionalManager?.name ? (
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-medium">{branch.regionalManager.name}</span>
-                      {branch.regionalManager.number && (
-                        <a href={`tel:${branch.regionalManager.number}`} className="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-800">
-                          <Phone className="w-3.5 h-3.5" />
-                          {branch.regionalManager.number}
-                        </a>
-                      )}
-                    </div>
-                  ) : (
-                    'N/A'
-                  )}
+                  {renderManager(branch.regionalManager)}
                 </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500">Comments</dt>
-                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{branch.comments || 'N/A'}</dd>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{branch.comments || 'missing'}</dd>
               </div>
             </dl>
           </div>
@@ -121,12 +139,12 @@ export default function BranchDetail() {
         {/* Map Section */}
         <div className="bg-white shadow sm:rounded-lg overflow-hidden h-[400px] md:h-auto md:min-h-[400px]">
           {hasLocation ? (
-            <MapContainer center={[branch.lat, branch.lng]} zoom={13} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
+            <MapContainer center={[latNum, lngNum]} zoom={13} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
               <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
-              <Marker position={[branch.lat, branch.lng]}>
+              <Marker position={[latNum, lngNum]}>
                 <Popup>
                   {branch.branchName}
                 </Popup>

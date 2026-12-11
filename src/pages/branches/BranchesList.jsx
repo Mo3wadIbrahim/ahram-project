@@ -4,6 +4,20 @@ import { Link } from 'react-router-dom';
 import { Store, Plus, Search, Edit2, Trash2, Eye } from 'lucide-react';
 import { deleteBranch } from '../../redux/slices/branchesSlice';
 
+function isNumericValue(val) {
+  return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
+}
+
+function formatManager(manager) {
+  if (!manager || (!manager.name || manager.name === 'missing')) {
+    return 'missing';
+  }
+  if (manager.number && manager.number !== 'missing') {
+    return `${manager.name} (${manager.number})`;
+  }
+  return manager.name;
+}
+
 export default function BranchesList() {
   const branches = useSelector(state => state.branches.data);
   const dispatch = useDispatch();
@@ -17,13 +31,14 @@ export default function BranchesList() {
 
   const query = searchTerm.toLowerCase();
   const filteredBranches = branches.filter(branch =>
-    branch.branchName?.toLowerCase().includes(query) ||
-    branch.address?.toLowerCase().includes(query) ||
-    branch.area?.some(a => a.toLowerCase().includes(query)) ||
-    branch.areaManager?.name?.toLowerCase().includes(query) ||
-    branch.areaManager?.number?.toLowerCase().includes(query) ||
-    branch.regionalManager?.name?.toLowerCase().includes(query) ||
-    branch.regionalManager?.number?.toLowerCase().includes(query)
+    String(branch.branchName ?? '').toLowerCase().includes(query) ||
+    String(branch.address ?? '').toLowerCase().includes(query) ||
+    String(branch.comments ?? '').toLowerCase().includes(query) ||
+    branch.area?.some(a => String(a).toLowerCase().includes(query)) ||
+    String(branch.areaManager?.name ?? '').toLowerCase().includes(query) ||
+    String(branch.areaManager?.number ?? '').toLowerCase().includes(query) ||
+    String(branch.regionalManager?.name ?? '').toLowerCase().includes(query) ||
+    String(branch.regionalManager?.number ?? '').toLowerCase().includes(query)
   );
 
   return (
@@ -55,11 +70,11 @@ export default function BranchesList() {
           {filteredBranches.map((branch) => (
             <div key={branch.id} className="bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
               <div className="p-5">
-                <div className="flex justify-between items-start">
+                <div className="flex justify-between items-start gap-2">
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900">{branch.branchName}</h3>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 flex-shrink-0">
                     <Link to={`/stores/${branch.id}`} className="text-gray-400 hover:text-blue-600">
                       <Eye className="w-4 h-4" />
                     </Link>
@@ -73,29 +88,29 @@ export default function BranchesList() {
                 </div>
                 <div className="mt-4 space-y-2">
                   <p className="text-sm text-gray-600 line-clamp-2">
-                    <strong>Address:</strong> {branch.address}
+                    <strong>Address:</strong> {branch.address || 'missing'}
                   </p>
                   <p className="text-sm text-gray-600">
-                    <strong>Hours:</strong> {branch.workTime}
+                    <strong>Hours:</strong> {branch.workTime || 'missing'}
                   </p>
                   <p className="text-sm text-gray-600">
-                    <strong>Min. Order:</strong> ${Number(branch.minimumOrder).toFixed(2)} &middot; <strong>Delivery:</strong> ${Number(branch.deliveryFees).toFixed(2)}
+                    <strong>Min. Order:</strong> {isNumericValue(branch.minimumOrder) ? `$${Number(branch.minimumOrder).toFixed(2)}` : 'missing'} &middot;{' '}
+                    <strong>Delivery:</strong> {isNumericValue(branch.deliveryFees) ? `$${Number(branch.deliveryFees).toFixed(2)}` : 'missing'}
                   </p>
-                  {branch.areaManager?.name && (
-                    <p className="text-sm text-gray-600">
-                      <strong>Area Manager:</strong> {branch.areaManager.name}
-                      {branch.areaManager.number ? ` (${branch.areaManager.number})` : ''}
-                    </p>
-                  )}
-                  {branch.regionalManager?.name && (
-                    <p className="text-sm text-gray-600">
-                      <strong>Regional Manager:</strong> {branch.regionalManager.name}
-                      {branch.regionalManager.number ? ` (${branch.regionalManager.number})` : ''}
-                    </p>
-                  )}
+                  <p className="text-sm text-gray-600">
+                    <strong>Area Manager:</strong> {formatManager(branch.areaManager)}
+                  </p>
+                  <p className="text-sm text-gray-600">
+                    <strong>Regional Manager:</strong> {formatManager(branch.regionalManager)}
+                  </p>
                   <div className="flex flex-wrap gap-1 pt-1">
                     {branch.area?.slice(0, 3).map((loc, i) => (
-                      <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">
+                      <span
+                        key={i}
+                        className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                          loc === 'missing' ? 'bg-gray-100 text-gray-500 italic' : 'bg-emerald-100 text-emerald-800'
+                        }`}
+                      >
                         {loc}
                       </span>
                     ))}

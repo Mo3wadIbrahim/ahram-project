@@ -4,6 +4,10 @@ import { Link } from 'react-router-dom';
 import { Package, Plus, Search, Edit2, Trash2, Eye } from 'lucide-react';
 import { deleteItem } from '../../redux/slices/itemsSlice';
 
+function isNumericValue(val) {
+  return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
+}
+
 export default function ItemsList() {
   const items = useSelector(state => state.items.data);
   const dispatch = useDispatch();
@@ -17,9 +21,9 @@ export default function ItemsList() {
 
   const query = searchTerm.toLowerCase();
   const filteredItems = items.filter(item =>
-    item.itemName?.toLowerCase().includes(query) ||
-    item.itemCode?.toLowerCase().includes(query) ||
-    item.comments?.toLowerCase().includes(query)
+    String(item.itemName ?? '').toLowerCase().includes(query) ||
+    String(item.itemCode ?? '').toLowerCase().includes(query) ||
+    String(item.comments ?? '').toLowerCase().includes(query)
   );
 
   return (
@@ -67,16 +71,16 @@ export default function ItemsList() {
                     <div className="text-sm text-gray-500">{item.itemCode}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    ${Number(item.itemPrice).toFixed(2)}
+                    {isNumericValue(item.itemPrice) ? `$${Number(item.itemPrice).toFixed(2)}` : <span className="text-gray-400 italic">missing</span>}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {item.units}
+                    {isNumericValue(item.units) ? item.units : <span className="text-gray-400 italic">missing</span>}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {item.alcoholPercentage}%
+                    {isNumericValue(item.alcoholPercentage) ? `${item.alcoholPercentage}%` : <span className="text-gray-400 italic">missing</span>}
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
-                    {item.comments || '—'}
+                    {item.comments && item.comments !== 'missing' ? item.comments : <span className="text-gray-400 italic">missing</span>}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     <div className="flex justify-end gap-2">

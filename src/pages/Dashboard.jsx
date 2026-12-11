@@ -2,12 +2,20 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Package, Store, Layers, Plus, MapPin } from 'lucide-react';
 
+function isNumericValue(val) {
+  return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
+}
+
 export default function Dashboard() {
   const items = useSelector(state => state.items.data);
   const branches = useSelector(state => state.branches.data);
 
-  const totalUnits = items.reduce((sum, item) => sum + (Number(item.units) || 0), 0);
-  const areasCount = new Set(branches.flatMap(b => b.area || [])).size;
+  const totalUnits = items.reduce((sum, item) => sum + (isNumericValue(item.units) ? Number(item.units) : 0), 0);
+  const areasCount = new Set(
+    branches
+      .flatMap(b => b.area || [])
+      .filter(a => a && String(a).toLowerCase() !== 'missing')
+  ).size;
 
   const stats = [
     { name: 'Total Items', value: items.length, icon: Package, color: 'text-blue-600', bg: 'bg-blue-100' },
@@ -60,7 +68,9 @@ export default function Dashboard() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">{item.itemName}</p>
                     <p className="text-sm text-gray-500 truncate">
-                      {item.itemCode} &middot; ${Number(item.itemPrice).toFixed(2)} &middot; {item.units} units
+                      {item.itemCode} &middot;{' '}
+                      {isNumericValue(item.itemPrice) ? `$${Number(item.itemPrice).toFixed(2)}` : 'Price: missing'} &middot;{' '}
+                      {isNumericValue(item.units) ? `${item.units} units` : 'Units: missing'}
                     </p>
                   </div>
                   <div>
