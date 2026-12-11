@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Package, Store, Layers, Plus, MapPin, ArrowRight } from 'lucide-react';
+import { IS_READ_ONLY } from '../config';
 
 function isNumericValue(val) {
   return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
@@ -75,18 +76,41 @@ export default function Dashboard() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link
-            to="/items/new"
-            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-          >
-            <Plus className="w-4 h-4 mr-2" /> Add Item
-          </Link>
-          <Link
-            to="/stores/new"
-            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors"
-          >
-            <Plus className="w-4 h-4 mr-2" /> Add Branch
-          </Link>
+          {IS_READ_ONLY ? (
+            <>
+              <button
+                type="button"
+                disabled
+                title="Disabled in read-only mode"
+                className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 opacity-50 cursor-not-allowed"
+              >
+                <Plus className="w-4 h-4 mr-2" /> Add Item
+              </button>
+              <button
+                type="button"
+                disabled
+                title="Disabled in read-only mode"
+                className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 opacity-50 cursor-not-allowed"
+              >
+                <Plus className="w-4 h-4 mr-2" /> Add Branch
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/items/new"
+                className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+              >
+                <Plus className="w-4 h-4 mr-2" /> Add Item
+              </Link>
+              <Link
+                to="/stores/new"
+                className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors"
+              >
+                <Plus className="w-4 h-4 mr-2" /> Add Branch
+              </Link>
+            </>
+          )}
         </div>
       </div>
 

@@ -1,7 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 import initialBranches from '../../data/branches.json';
+import { IS_READ_ONLY } from '../../config';
 
 const saveState = (state) => {
+  if (IS_READ_ONLY) return;
   fetch('/api/save', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -16,10 +18,12 @@ const branchesSlice = createSlice({
   },
   reducers: {
     addBranch: (state, action) => {
+      if (IS_READ_ONLY) return;
       state.data.push(action.payload);
       saveState(state.data);
     },
     updateBranch: (state, action) => {
+      if (IS_READ_ONLY) return;
       const index = state.data.findIndex(branch => branch.id === action.payload.id);
       if (index !== -1) {
         state.data[index] = action.payload;
@@ -27,6 +31,7 @@ const branchesSlice = createSlice({
       }
     },
     deleteBranch: (state, action) => {
+      if (IS_READ_ONLY) return;
       state.data = state.data.filter(branch => branch.id !== action.payload);
       saveState(state.data);
     }

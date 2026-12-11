@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Store, Plus, Search, Edit2, Trash2, Eye, X, MapPin } from 'lucide-react';
 import { deleteBranch } from '../../redux/slices/branchesSlice';
+import { IS_READ_ONLY } from '../../config';
 
 function isNumericValue(val) {
   return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
@@ -26,6 +27,7 @@ export default function BranchesList() {
   const deferredSearch = useDeferredValue(searchTerm);
 
   const handleDelete = (id) => {
+    if (IS_READ_ONLY) return;
     if (window.confirm('Are you sure you want to delete this branch?')) {
       dispatch(deleteBranch(id));
     }
@@ -82,12 +84,23 @@ export default function BranchesList() {
             Showing {filteredBranches.length} of {branches.length} stores across Egypt
           </p>
         </div>
-        <Link
-          to="/stores/new"
-          className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4 mr-2" /> Add Branch
-        </Link>
+        {IS_READ_ONLY ? (
+          <button
+            type="button"
+            disabled
+            title="Disabled in read-only mode"
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 opacity-50 cursor-not-allowed self-start sm:self-auto"
+          >
+            <Plus className="w-4 h-4 mr-2" /> Add Branch
+          </button>
+        ) : (
+          <Link
+            to="/stores/new"
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors self-start sm:self-auto"
+          >
+            <Plus className="w-4 h-4 mr-2" /> Add Branch
+          </Link>
+        )}
       </div>
 
       <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm rounded-xl p-6 transition-colors">
@@ -153,20 +166,33 @@ export default function BranchesList() {
                     >
                       <Eye className="w-4 h-4" />
                     </Link>
-                    <Link
-                      to={`/stores/edit/${branch.id}`}
-                      title="Edit branch"
-                      aria-label={`Edit ${branch.branchName}`}
-                      className="text-gray-400 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </Link>
+                    {IS_READ_ONLY ? (
+                      <button
+                        type="button"
+                        disabled
+                        title="Edit disabled (Read-only mode)"
+                        aria-label={`Edit ${branch.branchName} (disabled)`}
+                        className="text-gray-400 dark:text-slate-500 opacity-40 cursor-not-allowed"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                    ) : (
+                      <Link
+                        to={`/stores/edit/${branch.id}`}
+                        title="Edit branch"
+                        aria-label={`Edit ${branch.branchName}`}
+                        className="text-gray-400 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </Link>
+                    )}
                     <button
                       type="button"
+                      disabled={IS_READ_ONLY}
                       onClick={() => handleDelete(branch.id)}
-                      title="Delete branch"
+                      title={IS_READ_ONLY ? 'Delete disabled (Read-only mode)' : 'Delete branch'}
                       aria-label={`Delete ${branch.branchName}`}
-                      className="text-gray-400 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer"
+                      className="text-gray-400 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-gray-400 dark:disabled:hover:text-slate-400"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

@@ -1,7 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 import initialItems from '../../data/items.json';
+import { IS_READ_ONLY } from '../../config';
 
 const saveState = (state) => {
+  if (IS_READ_ONLY) return;
   fetch('/api/save', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -16,10 +18,12 @@ const itemsSlice = createSlice({
   },
   reducers: {
     addItem: (state, action) => {
+      if (IS_READ_ONLY) return;
       state.data.push(action.payload);
       saveState(state.data);
     },
     updateItem: (state, action) => {
+      if (IS_READ_ONLY) return;
       const index = state.data.findIndex(item => item.id === action.payload.id);
       if (index !== -1) {
         state.data[index] = action.payload;
@@ -27,6 +31,7 @@ const itemsSlice = createSlice({
       }
     },
     deleteItem: (state, action) => {
+      if (IS_READ_ONLY) return;
       state.data = state.data.filter(item => item.id !== action.payload);
       saveState(state.data);
     }

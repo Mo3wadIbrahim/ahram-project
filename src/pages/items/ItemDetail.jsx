@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Edit2, Package } from 'lucide-react';
+import { IS_READ_ONLY } from '../../config';
 
 function isNumericValue(val) {
   return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
@@ -25,12 +26,23 @@ export default function ItemDetail() {
             <Package className="w-6 h-6 text-blue-600 dark:text-blue-400" /> Item Details
           </h1>
         </div>
-        <Link
-          to={`/items/edit/${item.id}`}
-          className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
-        >
-          <Edit2 className="w-4 h-4 mr-2" /> Edit
-        </Link>
+        {IS_READ_ONLY ? (
+          <button
+            type="button"
+            disabled
+            title="Disabled in read-only mode"
+            className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 opacity-50 cursor-not-allowed"
+          >
+            <Edit2 className="w-4 h-4 mr-2" /> Edit
+          </button>
+        ) : (
+          <Link
+            to={`/items/edit/${item.id}`}
+            className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+          >
+            <Edit2 className="w-4 h-4 mr-2" /> Edit
+          </Link>
+        )}
       </div>
 
       <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm overflow-hidden rounded-xl transition-colors">

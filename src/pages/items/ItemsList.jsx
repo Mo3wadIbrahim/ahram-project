@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Package, Plus, Search, Edit2, Trash2, Eye, X, ArrowUpDown } from 'lucide-react';
 import { deleteItem } from '../../redux/slices/itemsSlice';
+import { IS_READ_ONLY } from '../../config';
 
 function isNumericValue(val) {
   return val !== '' && val != null && val !== 'missing' && !Number.isNaN(Number(val));
@@ -16,6 +17,7 @@ export default function ItemsList() {
   const deferredSearch = useDeferredValue(searchTerm);
 
   const handleDelete = (id) => {
+    if (IS_READ_ONLY) return;
     if (window.confirm('Are you sure you want to delete this item?')) {
       dispatch(deleteItem(id));
     }
@@ -62,12 +64,23 @@ export default function ItemsList() {
             Showing {filteredItems.length} of {items.length} catalog items
           </p>
         </div>
-        <Link
-          to="/items/new"
-          className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4 mr-2" /> Add Item
-        </Link>
+        {IS_READ_ONLY ? (
+          <button
+            type="button"
+            disabled
+            title="Disabled in read-only mode"
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 opacity-50 cursor-not-allowed self-start sm:self-auto"
+          >
+            <Plus className="w-4 h-4 mr-2" /> Add Item
+          </button>
+        ) : (
+          <Link
+            to="/items/new"
+            className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors self-start sm:self-auto"
+          >
+            <Plus className="w-4 h-4 mr-2" /> Add Item
+          </Link>
+        )}
       </div>
 
       <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm rounded-xl p-6 transition-colors">
@@ -169,20 +182,33 @@ export default function ItemsList() {
                       >
                         <Eye className="w-4 h-4" />
                       </Link>
-                      <Link
-                        to={`/items/edit/${item.id}`}
-                        title="Edit item"
-                        aria-label={`Edit ${item.itemName}`}
-                        className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
-                      >
-                        <Edit2 className="w-4 h-4" />
-                      </Link>
+                      {IS_READ_ONLY ? (
+                        <button
+                          type="button"
+                          disabled
+                          title="Edit disabled (Read-only mode)"
+                          aria-label={`Edit ${item.itemName} (disabled)`}
+                          className="text-emerald-600 dark:text-emerald-400 opacity-40 cursor-not-allowed"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+                      ) : (
+                        <Link
+                          to={`/items/edit/${item.id}`}
+                          title="Edit item"
+                          aria-label={`Edit ${item.itemName}`}
+                          className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </Link>
+                      )}
                       <button
                         type="button"
+                        disabled={IS_READ_ONLY}
                         onClick={() => handleDelete(item.id)}
-                        title="Delete item"
+                        title={IS_READ_ONLY ? 'Delete disabled (Read-only mode)' : 'Delete item'}
                         aria-label={`Delete ${item.itemName}`}
-                        className="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 transition-colors cursor-pointer"
+                        className="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-red-600 dark:disabled:hover:text-red-400"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

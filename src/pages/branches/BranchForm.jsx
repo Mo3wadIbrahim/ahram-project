@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { addBranch, updateBranch } from '../../redux/slices/branchesSlice';
 import { ArrowLeft, Save } from 'lucide-react';
+import { IS_READ_ONLY } from '../../config';
 
 function fromStoredField(val) {
   return val === 'missing' || val == null ? '' : val;
@@ -87,6 +88,7 @@ function BranchFormContent({ id }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (IS_READ_ONLY) return;
     const parsedAreas = String(formData.area)
       .split(',')
       .map(s => s.trim())
@@ -135,6 +137,7 @@ function BranchFormContent({ id }) {
 
       <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm rounded-xl p-6 transition-colors">
         <form onSubmit={handleSubmit} className="space-y-6">
+          <fieldset disabled={IS_READ_ONLY} className="space-y-6 disabled:opacity-75">
           <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
             <div>
               <label htmlFor="branchName" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Branch Name</label>
@@ -201,6 +204,7 @@ function BranchFormContent({ id }) {
               <textarea id="branchComments" name="comments" rows={3} placeholder="missing" value={formData.comments} onChange={handleChange} className={inputClasses} />
             </div>
           </div>
+          </fieldset>
 
           <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-slate-800">
             <Link
@@ -211,7 +215,9 @@ function BranchFormContent({ id }) {
             </Link>
             <button
               type="submit"
-              className="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer"
+              disabled={IS_READ_ONLY}
+              title={IS_READ_ONLY ? 'Disabled in read-only mode' : undefined}
+              className="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-emerald-600"
             >
               <Save className="w-4 h-4 mr-2" /> Save Branch
             </button>

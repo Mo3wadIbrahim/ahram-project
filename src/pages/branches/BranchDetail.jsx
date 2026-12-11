@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Edit2, Store, Phone, ExternalLink } from 'lucide-react';
+import { IS_READ_ONLY } from '../../config';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
@@ -75,12 +76,23 @@ export default function BranchDetail() {
             <Store className="w-6 h-6 text-emerald-600 dark:text-emerald-400" /> Branch Details
           </h1>
         </div>
-        <Link
-          to={`/stores/edit/${branch.id}`}
-          className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
-        >
-          <Edit2 className="w-4 h-4 mr-2" /> Edit
-        </Link>
+        {IS_READ_ONLY ? (
+          <button
+            type="button"
+            disabled
+            title="Disabled in read-only mode"
+            className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 opacity-50 cursor-not-allowed"
+          >
+            <Edit2 className="w-4 h-4 mr-2" /> Edit
+          </button>
+        ) : (
+          <Link
+            to={`/stores/edit/${branch.id}`}
+            className="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+          >
+            <Edit2 className="w-4 h-4 mr-2" /> Edit
+          </Link>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
