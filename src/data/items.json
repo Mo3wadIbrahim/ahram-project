@@ -5,8 +5,7 @@
     "itemName": "Craft IPA",
     "itemPrice": 12.5,
     "alcoholPercentage": 6.5,
-    "units": "Bottle",
-    "stock": 0,
+    "units": 12,
     "comments": "Local brewery favorite"
   },
   {
@@ -15,8 +14,7 @@
     "itemName": "Sparkling Water",
     "itemPrice": 2,
     "alcoholPercentage": 0,
-    "units": "Bottle",
-    "stock": 500,
+    "units": 24,
     "comments": "Non-alcoholic alternative"
   }
 ]

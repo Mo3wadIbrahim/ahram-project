@@ -15,10 +15,15 @@ export default function BranchesList() {
     }
   };
 
-  const filteredBranches = branches.filter(branch => 
-    branch.branchName.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    branch.branchCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    branch.address.toLowerCase().includes(searchTerm.toLowerCase())
+  const query = searchTerm.toLowerCase();
+  const filteredBranches = branches.filter(branch =>
+    branch.branchName?.toLowerCase().includes(query) ||
+    branch.address?.toLowerCase().includes(query) ||
+    branch.area?.some(a => a.toLowerCase().includes(query)) ||
+    branch.areaManager?.name?.toLowerCase().includes(query) ||
+    branch.areaManager?.number?.toLowerCase().includes(query) ||
+    branch.regionalManager?.name?.toLowerCase().includes(query) ||
+    branch.regionalManager?.number?.toLowerCase().includes(query)
   );
 
   return (
@@ -40,7 +45,7 @@ export default function BranchesList() {
           <input
             type="text"
             className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm"
-            placeholder="Search branches..."
+            placeholder="Search branches by name, address, area, or manager..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -53,7 +58,6 @@ export default function BranchesList() {
                 <div className="flex justify-between items-start">
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900">{branch.branchName}</h3>
-                    <p className="text-sm text-gray-500">{branch.branchCode}</p>
                   </div>
                   <div className="flex gap-2">
                     <Link to={`/stores/${branch.id}`} className="text-gray-400 hover:text-blue-600">
@@ -74,15 +78,30 @@ export default function BranchesList() {
                   <p className="text-sm text-gray-600">
                     <strong>Hours:</strong> {branch.workTime}
                   </p>
-                  <div className="flex flex-wrap gap-1 mt-2">
-                    {branch.coverageLocations?.slice(0, 3).map((loc, i) => (
+                  <p className="text-sm text-gray-600">
+                    <strong>Min. Order:</strong> ${Number(branch.minimumOrder).toFixed(2)} &middot; <strong>Delivery:</strong> ${Number(branch.deliveryFees).toFixed(2)}
+                  </p>
+                  {branch.areaManager?.name && (
+                    <p className="text-sm text-gray-600">
+                      <strong>Area Manager:</strong> {branch.areaManager.name}
+                      {branch.areaManager.number ? ` (${branch.areaManager.number})` : ''}
+                    </p>
+                  )}
+                  {branch.regionalManager?.name && (
+                    <p className="text-sm text-gray-600">
+                      <strong>Regional Manager:</strong> {branch.regionalManager.name}
+                      {branch.regionalManager.number ? ` (${branch.regionalManager.number})` : ''}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-1 pt-1">
+                    {branch.area?.slice(0, 3).map((loc, i) => (
                       <span key={i} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">
                         {loc}
                       </span>
                     ))}
-                    {branch.coverageLocations?.length > 3 && (
+                    {branch.area?.length > 3 && (
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
-                        +{branch.coverageLocations.length - 3} more
+                        +{branch.area.length - 3} more
                       </span>
                     )}
                   </div>

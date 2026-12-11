@@ -1,47 +1,75 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { addBranch, updateBranch } from '../../redux/slices/branchesSlice';
 import { ArrowLeft, Save } from 'lucide-react';
 
-export default function BranchForm() {
-  const { id } = useParams();
+function getInitialBranchState(existingBranch) {
+  if (!existingBranch) {
+    return {
+      branchName: '',
+      address: '',
+      area: '',
+      minimumOrder: '',
+      workTime: '',
+      deliveryFees: '',
+      comments: '',
+      lat: '',
+      lng: '',
+      areaManager: { name: '', number: '' },
+      regionalManager: { name: '', number: '' }
+    };
+  }
+  return {
+    branchName: existingBranch.branchName ?? '',
+    address: existingBranch.address ?? '',
+    area: Array.isArray(existingBranch.area) ? existingBranch.area.join(', ') : (existingBranch.area ?? ''),
+    minimumOrder: existingBranch.minimumOrder ?? '',
+    workTime: existingBranch.workTime ?? '',
+    deliveryFees: existingBranch.deliveryFees ?? '',
+    comments: existingBranch.comments ?? '',
+    lat: existingBranch.lat ?? '',
+    lng: existingBranch.lng ?? '',
+    areaManager: {
+      name: existingBranch.areaManager?.name ?? '',
+      number: existingBranch.areaManager?.number ?? ''
+    },
+    regionalManager: {
+      name: existingBranch.regionalManager?.name ?? '',
+      number: existingBranch.regionalManager?.number ?? ''
+    }
+  };
+}
+
+function BranchFormContent({ id }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const isEdit = Boolean(id);
-  
-  const existingBranch = useSelector(state => 
+
+  const existingBranch = useSelector(state =>
     isEdit ? state.branches.data.find(b => b.id === id) : null
   );
 
-  const [formData, setFormData] = useState({
-    branchName: '',
-    branchCode: '',
-    address: '',
-    coverageLocations: '',
-    minimumOrder: '',
-    workTime: '',
-    deliveryFees: '',
-    comments: '',
-    lat: '',
-    lng: ''
-  });
-
-  useEffect(() => {
-    if (isEdit && existingBranch) {
-      setFormData({
-        ...existingBranch,
-        coverageLocations: existingBranch.coverageLocations?.join(', ') || ''
-      });
-    }
-  }, [isEdit, existingBranch]);
+  const [formData, setFormData] = useState(() => getInitialBranchState(existingBranch));
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (name.includes('.')) {
+      const [parent, child] = name.split('.');
+      setFormData(prev => ({
+        ...prev,
+        [parent]: {
+          ...prev[parent],
+          [child]: value
+        }
+      }));
+      return;
+    }
+
     setFormData(prev => ({
       ...prev,
       [name]: name === 'minimumOrder' || name === 'deliveryFees' || name === 'lat' || name === 'lng'
-        ? (value === '' ? '' : Number(value)) 
+        ? (value === '' ? '' : Number(value))
         : value
     }));
   };
@@ -50,9 +78,9 @@ export default function BranchForm() {
     e.preventDefault();
     const payload = {
       ...formData,
-      coverageLocations: formData.coverageLocations.split(',').map(s => s.trim()).filter(Boolean)
+      area: formData.area.split(',').map(s => s.trim()).filter(Boolean)
     };
-    
+
     if (isEdit) {
       dispatch(updateBranch({ ...payload, id }));
     } else {
@@ -83,18 +111,18 @@ export default function BranchForm() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Branch Code</label>
-              <input type="text" name="branchCode" required value={formData.branchCode} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label className="block text-sm font-medium text-gray-700">Work Time</label>
+              <input type="text" name="workTime" placeholder="e.g. 10:00 AM - 12:00 AM" required value={formData.workTime} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
             </div>
-            
+
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700">Address</label>
               <input type="text" name="address" required value={formData.address} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">Coverage Locations (Comma separated)</label>
-              <input type="text" name="coverageLocations" placeholder="e.g. Downtown, West End, North Side" value={formData.coverageLocations} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label className="block text-sm font-medium text-gray-700">Area (Comma separated)</label>
+              <input type="text" name="area" placeholder="e.g. Downtown, West End" value={formData.area} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
             </div>
 
             <div>
@@ -107,9 +135,24 @@ export default function BranchForm() {
               <input type="number" step="0.01" min="0" name="deliveryFees" required value={formData.deliveryFees} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
             </div>
 
-            <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">Work Time</label>
-              <input type="text" name="workTime" placeholder="e.g. 10:00 AM - 12:00 AM" required value={formData.workTime} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Area Manager Name</label>
+              <input type="text" name="areaManager.name" required value={formData.areaManager.name} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Area Manager Number</label>
+              <input type="tel" name="areaManager.number" placeholder="e.g. 0128273864" required value={formData.areaManager.number} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Regional Manager Name</label>
+              <input type="text" name="regionalManager.name" required value={formData.regionalManager.name} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Regional Manager Number</label>
+              <input type="tel" name="regionalManager.number" placeholder="e.g. 0128273864" required value={formData.regionalManager.number} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
             </div>
 
             <div>
@@ -140,4 +183,9 @@ export default function BranchForm() {
       </div>
     </div>
   );
+}
+
+export default function BranchForm() {
+  const { id } = useParams();
+  return <BranchFormContent key={id || 'new'} id={id} />;
 }

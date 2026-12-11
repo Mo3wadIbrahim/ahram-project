@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Edit2, Store } from 'lucide-react';
+import { ArrowLeft, Edit2, Store, Phone } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -12,7 +12,7 @@ export default function BranchDetail() {
     return <Navigate to="/stores" replace />;
   }
 
-  const hasLocation = branch.lat && branch.lng;
+  const hasLocation = branch.lat !== '' && branch.lat != null && branch.lng !== '' && branch.lng != null;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -37,7 +37,7 @@ export default function BranchDetail() {
               {branch.branchName}
             </h3>
             <p className="mt-1 max-w-2xl text-sm text-gray-500">
-              Code: {branch.branchCode}
+              {branch.address}
             </p>
           </div>
           <div className="border-t border-gray-200 px-4 py-5 sm:p-0">
@@ -59,15 +59,55 @@ export default function BranchDetail() {
                 <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">${Number(branch.deliveryFees).toFixed(2)}</dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                <dt className="text-sm font-medium text-gray-500">Coverage Locations</dt>
+                <dt className="text-sm font-medium text-gray-500">Area</dt>
                 <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                  <div className="flex flex-wrap gap-2">
-                    {branch.coverageLocations?.map((loc, i) => (
-                      <span key={i} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-                        {loc}
-                      </span>
-                    ))}
-                  </div>
+                  {branch.area?.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {branch.area.map((loc, i) => (
+                        <span key={i} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                          {loc}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    'N/A'
+                  )}
+                </dd>
+              </div>
+              <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt className="text-sm font-medium text-gray-500">Area Manager</dt>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                  {branch.areaManager?.name ? (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-medium">{branch.areaManager.name}</span>
+                      {branch.areaManager.number && (
+                        <a href={`tel:${branch.areaManager.number}`} className="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-800">
+                          <Phone className="w-3.5 h-3.5" />
+                          {branch.areaManager.number}
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    'N/A'
+                  )}
+                </dd>
+              </div>
+              <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt className="text-sm font-medium text-gray-500">Regional Manager</dt>
+                <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                  {branch.regionalManager?.name ? (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-medium">{branch.regionalManager.name}</span>
+                      {branch.regionalManager.number && (
+                        <a href={`tel:${branch.regionalManager.number}`} className="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-800">
+                          <Phone className="w-3.5 h-3.5" />
+                          {branch.regionalManager.number}
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    'N/A'
+                  )}
                 </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">

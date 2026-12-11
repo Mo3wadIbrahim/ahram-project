@@ -1,19 +1,19 @@
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { Package, Store, AlertTriangle, Plus, MapPin } from 'lucide-react';
+import { Package, Store, Layers, Plus, MapPin } from 'lucide-react';
 
 export default function Dashboard() {
   const items = useSelector(state => state.items.data);
   const branches = useSelector(state => state.branches.data);
 
-  const outOfStock = items.filter(item => item.stock === 0).length;
-  const coverageAreasCount = new Set(branches.flatMap(b => b.coverageLocations)).size;
+  const totalUnits = items.reduce((sum, item) => sum + (Number(item.units) || 0), 0);
+  const areasCount = new Set(branches.flatMap(b => b.area || [])).size;
 
   const stats = [
     { name: 'Total Items', value: items.length, icon: Package, color: 'text-blue-600', bg: 'bg-blue-100' },
-    { name: 'Out of Stock', value: outOfStock, icon: AlertTriangle, color: 'text-red-600', bg: 'bg-red-100' },
+    { name: 'Total Units', value: totalUnits, icon: Layers, color: 'text-indigo-600', bg: 'bg-indigo-100' },
     { name: 'Total Branches', value: branches.length, icon: Store, color: 'text-emerald-600', bg: 'bg-emerald-100' },
-    { name: 'Coverage Areas', value: coverageAreasCount, icon: MapPin, color: 'text-purple-600', bg: 'bg-purple-100' },
+    { name: 'Covered Areas', value: areasCount, icon: MapPin, color: 'text-purple-600', bg: 'bg-purple-100' },
   ];
 
   return (
@@ -59,7 +59,9 @@ export default function Dashboard() {
                 <li key={item.id} className="py-4 flex items-center space-x-4">
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">{item.itemName}</p>
-                    <p className="text-sm text-gray-500 truncate">{item.itemCode}</p>
+                    <p className="text-sm text-gray-500 truncate">
+                      {item.itemCode} &middot; ${Number(item.itemPrice).toFixed(2)} &middot; {item.units} units
+                    </p>
                   </div>
                   <div>
                     <Link to={`/items/${item.id}`} className="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-gray-300 text-sm leading-5 font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50">

@@ -1,41 +1,47 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { addItem, updateItem } from '../../redux/slices/itemsSlice';
 import { ArrowLeft, Save } from 'lucide-react';
 
-export default function ItemForm() {
-  const { id } = useParams();
+function getInitialItemState(existingItem) {
+  if (!existingItem) {
+    return {
+      itemCode: '',
+      itemName: '',
+      itemPrice: '',
+      alcoholPercentage: '',
+      units: '',
+      comments: ''
+    };
+  }
+  return {
+    itemCode: existingItem.itemCode ?? '',
+    itemName: existingItem.itemName ?? '',
+    itemPrice: existingItem.itemPrice ?? '',
+    alcoholPercentage: existingItem.alcoholPercentage ?? '',
+    units: existingItem.units ?? '',
+    comments: existingItem.comments ?? ''
+  };
+}
+
+function ItemFormContent({ id }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const isEdit = Boolean(id);
-  
-  const existingItem = useSelector(state => 
+
+  const existingItem = useSelector(state =>
     isEdit ? state.items.data.find(item => item.id === id) : null
   );
 
-  const [formData, setFormData] = useState({
-    itemCode: '',
-    itemName: '',
-    itemPrice: '',
-    alcoholPercentage: '',
-    units: 'Bottle',
-    stock: '',
-    comments: ''
-  });
-
-  useEffect(() => {
-    if (isEdit && existingItem) {
-      setFormData(existingItem);
-    }
-  }, [isEdit, existingItem]);
+  const [formData, setFormData] = useState(() => getInitialItemState(existingItem));
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: name === 'itemPrice' || name === 'alcoholPercentage' || name === 'stock' 
-        ? (value === '' ? '' : Number(value)) 
+      [name]: name === 'itemPrice' || name === 'alcoholPercentage' || name === 'units'
+        ? (value === '' ? '' : Number(value))
         : value
     }));
   };
@@ -70,35 +76,27 @@ export default function ItemForm() {
               <label className="block text-sm font-medium text-gray-700">Item Code</label>
               <input type="text" name="itemCode" required value={formData.itemCode} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-gray-700">Item Name</label>
               <input type="text" name="itemName" required value={formData.itemName} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Price ($)</label>
-              <input type="number" step="0.01" min="0" name="itemPrice" required value={formData.itemPrice} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
-            </div>
+            <div className="sm:col-span-2 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-3">
+              <div>
+                <label className="block text-sm font-medium text-gray-700">Price ($)</label>
+                <input type="number" step="0.01" min="0" name="itemPrice" required value={formData.itemPrice} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Alcohol %</label>
-              <input type="number" step="0.1" min="0" max="100" name="alcoholPercentage" required value={formData.alcoholPercentage} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
-            </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700">Units</label>
+                <input type="number" step="1" min="0" name="units" required value={formData.units} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Units</label>
-              <select name="units" value={formData.units} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-                <option value="Bottle">Bottle</option>
-                <option value="Can">Can</option>
-                <option value="Carton">Carton</option>
-                <option value="Keg">Keg</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700">Stock</label>
-              <input type="number" min="0" name="stock" required value={formData.stock} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              <div>
+                <label className="block text-sm font-medium text-gray-700">Alcohol %</label>
+                <input type="number" step="0.1" min="0" max="100" name="alcoholPercentage" required value={formData.alcoholPercentage} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
+              </div>
             </div>
 
             <div className="sm:col-span-2">
@@ -119,4 +117,9 @@ export default function ItemForm() {
       </div>
     </div>
   );
+}
+
+export default function ItemForm() {
+  const { id } = useParams();
+  return <ItemFormContent key={id || 'new'} id={id} />;
 }
