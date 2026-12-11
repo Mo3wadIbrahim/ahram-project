@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drinkies Egypt — Interactive Project Presentation &amp; User Guide</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --slide-bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #047857;
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1d4ed8;
+
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #b45309;
+
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #b91c1c;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --slide-bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --border: #334155;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --emerald-text: #6ee7b7;
+
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.35);
+      --blue-text: #93c5fd;
+
+      --indigo: #818cf8;
+      --indigo-soft: rgba(99, 102, 241, 0.15);
+      --indigo-border: rgba(99, 102, 241, 0.35);
+
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.15);
+      --purple-border: rgba(139, 92, 246, 0.35);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-text: #fcd34d;
+
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.38);
+      --red-text: #fca5a5;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Presentation Top Bar */
+    .deck-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--slide-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .ctrl-btn.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+    .ctrl-btn.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      color: #ffffff;
+    }
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 84px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 4px;
+      background: var(--border);
+      width: 100%;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--blue));
+      width: 8.33%;
+      transition: width 0.25s ease;
+    }
+
+    /* Slide Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 32px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      min-height: 640px;
+      background: var(--slide-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 36px 44px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlide 0.22s ease-out;
+    }
+    .slide.active {
+      display: flex;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--emerald), var(--blue), var(--purple));
+    }
+    .slide.hero-slide {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #064e3b 100%);
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-top {
+      margin-bottom: 18px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .pill.blue { background: var(--blue-soft); color: var(--blue-text); border-color: var(--blue-border); }
+    .pill.indigo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-border); }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
+    .pill.red { background: var(--red-soft); color: var(--red-text); border-color: var(--red-border); }
+
+    .slide-title {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Slide Body Helpers */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .split-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .card.blue { background: var(--blue-soft); border-color: var(--blue-border); }
+    .card.purple { background: var(--purple-soft); border-color: var(--purple-border); }
+    .card.amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .card.red { background: var(--red-soft); border-color: var(--red-border); }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .clean-list strong { color: var(--text); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Visual App Mockups */
+    .mockup-window {
+      background: var(--slide-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .mock-btn.blue { background: #2563eb; color: #fff; }
+    .mock-btn.emerald { background: #059669; color: #fff; }
+    .mock-btn.outline { background: var(--slide-bg); border-color: var(--border); color: var(--text); }
+    .mock-btn.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      position: relative;
+      outline: 2px dashed var(--red);
+      outline-offset: 2px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .mini-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--subtle);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .italic-missing {
+      color: var(--subtle);
+      font-style: italic;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .hero-slide .slide-footer {
+      border-top-color: rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+    }
+
+    /* Slide Overview Modal */
+    .overview-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 100;
+      padding: 28px;
+      overflow-y: auto;
+    }
+    .overview-backdrop.open { display: block; }
+    .overview-panel {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--slide-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .overview-item {
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .overview-item:hover, .overview-item.current {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .overview-item .num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald);
+      text-transform: uppercase;
+    }
+    .overview-item .ttl {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4, .split-60-40 { grid-template-columns: 1fr; }
+      .slide { padding: 24px 20px; min-height: auto; }
+      .slide-title { font-size: 22px; }
+    }
+
+    /* Print / Save to PDF Support */
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background: #ffffff !important; }
+      .deck-toolbar, .progress-track, .overview-backdrop { display: none !important; }
+      .stage { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        max-width: none;
+        min-height: 0;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Interactive Controls -->
+  <header class="deck-toolbar">
+    <div class="brand">
+      <span class="brand-badge">🏪</span>
+      <span>Drinkies Egypt — Project Presentation</span>
+    </div>
+
+    <div class="toolbar-controls">
+      <button class="ctrl-btn" id="prevBtn" onclick="changeSlide(-1)" title="Previous Slide (Left Arrow)">← Prev</button>
+      <span class="slide-counter" id="slideCounter">1 / 12</span>
+      <button class="ctrl-btn primary" id="nextBtn" onclick="changeSlide(1)" title="Next Slide (Right Arrow)">Next →</button>
+      <button class="ctrl-btn" onclick="toggleOverview()" title="Jump to any slide (G)">☰ All Slides</button>
+      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark Theme">🌙 Dark</button>
+      <button class="ctrl-btn" onclick="window.print()" title="Print or Save All 12 Slides as PDF">🖨 Save PDF</button>
+      <button class="ctrl-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main class="stage">
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 1: COVER / TITLE                                             -->
+    <!-- ================================================================== -->
+    <section class="slide hero-slide active" data-title="Welcome & Project Snapshot">
+      <div>
+        <div class="meta-row">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border-color:rgba(16,185,129,0.45);">Project Overview &amp; User Guide</span>
+            <span class="pill" style="background:rgba(245,158,11,0.2); color:#fcd34d; border-color:rgba(245,158,11,0.45);">🔒 Current Version: Read-Only Mode</span>
+          </div>
+        </div>
+
+        <h1 style="font-size:46px; margin:20px 0 10px; letter-spacing:-0.03em; line-height:1.1;">Drinkies Egypt</h1>
+        <p style="font-size:21px; color:#34d399; font-weight:700; margin:0 0 16px;">
+          Product Catalog, Store Network &amp; Interactive Map Guide
+        </p>
+        <p style="font-size:15.5px; color:#cbd5e1; max-width:860px; line-height:1.6; margin:0;">
+          A simple, everyday explanation of what this web application does, a tour of every page and feature,
+          a clear highlight of the editing buttons disabled in the current version, and step-by-step instructions
+          for viewing <strong>Items</strong> and <strong>Branches</strong> properly.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin:26px 0 10px;">
+        <div style="background:rgba(30,41,59,0.85); border:1px solid #334155; border-radius:14px; padding:18px;">
+          <div style="font-size:34px; font-weight:800; color:#60a5fa;">109</div>
+          <div style="font-size:14.5px; font-weight:700; color:#fff; margin:4px 0;">Catalog Items</div>
+          <div style="font-size:12.5px; color:#94a3b8;">Names, codes, prices, pack units &amp; alcohol %</div>
+        </div>
+        <div style="background:rgba(30,41,59,0.85); border:1px solid #334155; border-radius:14px; padding:18px;">
+          <div style="font-size:34px; font-weight:800; color:#818cf8;">1,740</div>
+          <div style="font-size:14.5px; font-weight:700; color:#fff; margin:4px 0;">Total Pack Units</div>
+          <div style="font-size:12.5px; color:#94a3b8;">Automatically calculated across the catalog</div>
+        </div>
+        <div style="background:rgba(30,41,59,0.85); border:1px solid #334155; border-radius:14px; padding:18px;">
+          <div style="font-size:34px; font-weight:800; color:#34d399;">85</div>
+          <div style="font-size:14.5px; font-weight:700; color:#fff; margin:4px 0;">Store Branches</div>
+          <div style="font-size:12.5px; color:#94a3b8;">Addresses, hours, fees &amp; manager phones</div>
+        </div>
+        <div style="background:rgba(30,41,59,0.85); border:1px solid #334155; border-radius:14px; padding:18px;">
+          <div style="font-size:34px; font-weight:800; color:#c084fc;">10</div>
+          <div style="font-size:14.5px; font-weight:700; color:#fff; margin:4px 0;">Covered Regions</div>
+          <div style="font-size:12.5px; color:#94a3b8;">Alexandria, Cairo, North Coast, Giza &amp; more</div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Use <strong>← / →</strong> arrow keys or the top buttons to move through the presentation</span>
+        <span>Slide 1 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 2: IN SIMPLE WORDS                                           -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="What Is Drinkies Egypt? (In Simple Words)">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill emerald">1 • In Simple Words</span>
+          <span class="pill amber">🔒 Current Mode: Read-Only Viewer</span>
+        </div>
+        <h2 class="slide-title">What Is Drinkies Egypt? (In Simple Words)</h2>
+        <p class="slide-subtitle">Think of it as one clean, searchable digital directory replacing scattered spreadsheets.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="card emerald">
+          <p style="color:var(--text); font-size:14.5px;">
+            <strong>💡 The Main Idea:</strong> Instead of opening long Excel files to look up a drink's item code, price, or alcohol percentage — or asking around for a branch address or Area Manager's phone number — anyone on the team opens this web app and finds the exact information in a couple of seconds.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="color:var(--blue);">📦 1. Product Catalog</h3>
+            <ul class="clean-list">
+              <li>Holds all <strong>109 products</strong> in one clean table.</li>
+              <li>Shows <strong>Item Name</strong>, <strong>Item Code</strong>, <strong>Price</strong>, <strong>Units</strong>, <strong>Alcohol %</strong>, and notes.</li>
+              <li>Instant search bar + <strong>5 sorting options</strong> to compare items easily.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color:var(--emerald);">🏬 2. Store Directory</h3>
+            <ul class="clean-list">
+              <li>Displays all <strong>85 branches</strong> across Egypt as clear visual cards.</li>
+              <li>Includes <strong>English &amp; Arabic addresses</strong>, hours, min. order &amp; delivery fees.</li>
+              <li>Lists <strong>Area &amp; Regional Managers</strong> with one-click call links.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color:var(--purple);">🗺️ 3. Maps &amp; Easy Viewing</h3>
+            <ul class="clean-list">
+              <li><strong>Two interactive maps:</strong> single-store street pin &amp; full nationwide map.</li>
+              <li><strong>Dark / Light Mode</strong> toggle in the top header remembers your preference.</li>
+              <li>Works smoothly on <strong>computers, tablets, and mobile phones</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Simple Project Overview</span>
+        <span>Slide 2 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 3: HOW TO OPEN & LAUNCH                                      -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="How to Open & Start the Project">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill blue">2 • Getting Started</span>
+          <span class="pill amber">🔒 Current Mode: Read-Only Viewer</span>
+        </div>
+        <h2 class="slide-title">How to Open &amp; Start the Project Correctly</h2>
+        <p class="slide-subtitle">If the app isn't hosted on a web link yet, you can launch it on your computer in one double-click.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num" style="background:var(--emerald);">MAC USERS</span>
+            <h3>🍎 Double-Click Launcher</h3>
+            <ul class="clean-list">
+              <li>Open the <strong>Ahram Project</strong> folder.</li>
+              <li>Double-click <code>Start App.command</code> (or run <code>./start.sh</code>).</li>
+              <li>It starts the app and opens your web browser automatically!</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="step-num" style="background:var(--blue);">WINDOWS USERS</span>
+            <h3>🪟 Double-Click Batch File</h3>
+            <ul class="clean-list">
+              <li>Open the <strong>Ahram Project</strong> folder.</li>
+              <li>Double-click <code>start.bat</code>.</li>
+              <li>It checks packages, starts the local server, and opens <code>http://localhost:5173</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="step-num" style="background:var(--indigo);">ANY SYSTEM (TERMINAL)</span>
+            <h3>⌨️ Standard Commands</h3>
+            <ul class="clean-list">
+              <li>Make sure <strong>Node.js</strong> is installed once.</li>
+              <li>Run <code>npm install</code> (first time only), then <code>npm run dev</code>.</li>
+              <li>Open <code>http://localhost:5173</code> in Chrome, Safari, or Edge.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card amber">
+          <h3 style="color:var(--amber-text); margin-bottom:6px;">⚠️ Two Important Things to Remember</h3>
+          <ul class="clean-list">
+            <li><strong>Keep the Terminal / Command window open</strong> in the background while browsing the app locally — closing that window stops the app.</li>
+            <li><strong>Keep Wi-Fi / Internet connected</strong> when using the <strong>Map</strong> page or viewing a branch's street pin so Google Maps &amp; OpenStreetMap tiles can load.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Launching the App</span>
+        <span>Slide 3 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 4: ALL PAGES & NAVIGATION TOUR                               -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Moving Through All Pages & Navigation">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill indigo">3 • Complete Page Map</span>
+          <span class="pill amber">🔒 Current Mode: Read-Only Viewer</span>
+        </div>
+        <h2 class="slide-title">Moving Through All Pages &amp; Top Bar Controls</h2>
+        <p class="slide-subtitle">The sticky top navigation bar stays visible on every screen so you are always one click away.</p>
+      </div>
+
+      <div class="slide-body">
+        <!-- Mockup of App Header -->
+        <div class="mockup-window">
+          <div class="mockup-bar" style="background:#0f172a; color:#fff;">
+            <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+              <strong style="font-size:14px; display:flex; align-items:center; gap:7px;">
+                <span style="background:#064e3b; color:#34d399; padding:3px 7px; border-radius:6px;">🏪</span> Drinkies Egypt
+              </strong>
+              <span style="border-bottom:2px solid #10b981; padding-bottom:3px; font-weight:600;">📊 Dashboard</span>
+              <span style="color:#94a3b8;">📦 Items</span>
+              <span style="color:#94a3b8;">🏬 Stores</span>
+              <span style="color:#94a3b8;">🗺️ Map</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="background:#1e293b; border:1px solid #334155; padding:4px 10px; border-radius:7px; font-size:11.5px;">☀️ Light / 🌙 Dark</span>
+              <span style="background:#1e293b; border:1px solid #334155; padding:4px 8px; border-radius:7px; font-size:11.5px;" title="Shown on mobile screens">☰ Mobile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-60-40">
+          <div class="card">
+            <h3 style="color:var(--emerald);">✅ 6 Active Pages You Can Browse Freely</h3>
+            <div class="grid-2" style="gap:10px;">
+              <div><strong>1. Dashboard</strong> <code>/dashboard</code><br/><span style="font-size:12.5px; color:var(--muted);">4 summary cards + 5 recent items &amp; branches.</span></div>
+              <div><strong>2. Items Inventory</strong> <code>/items</code><br/><span style="font-size:12.5px; color:var(--muted);">Searchable &amp; sortable 109-product table.</span></div>
+              <div><strong>3. Item Details</strong> <code>/items/:id</code><br/><span style="font-size:12.5px; color:var(--muted);">Full single-item card via Eye icon.</span></div>
+              <div><strong>4. Branches &amp; Stores</strong> <code>/stores</code><br/><span style="font-size:12.5px; color:var(--muted);">85 store cards + search + Area filter.</span></div>
+              <div><strong>5. Branch Details</strong> <code>/stores/:id</code><br/><span style="font-size:12.5px; color:var(--muted);">Store profile, phone links &amp; street pin map.</span></div>
+              <div><strong>6. Locations Map</strong> <code>/map</code><br/><span style="font-size:12.5px; color:var(--muted);">Nationwide embedded Google Map view.</span></div>
+            </div>
+          </div>
+
+          <div class="card red">
+            <h3 style="color:var(--red-text);">🔒 2 Form Pages (Locked in This Version)</h3>
+            <ul class="clean-list">
+              <li><strong>7. Item Form</strong> (<code>/items/new</code> &amp; <code>/items/edit/:id</code>) — All fields &amp; Save button disabled.</li>
+              <li><strong>8. Branch Form</strong> (<code>/stores/new</code> &amp; <code>/stores/edit/:id</code>) — All fields &amp; Save button disabled.</li>
+              <li><strong>Footer &amp; Safety Redirect:</strong> Support email/phone appear at the bottom of every page, and any mistyped URL redirects safely to <code>/dashboard</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Navigation &amp; All Routes</span>
+        <span>Slide 4 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 5: PAGE 1 — DASHBOARD                                        -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Page 1: Dashboard Overview (/dashboard)">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill emerald">4 • Page Tour: Dashboard</span>
+          <span class="pill amber">Route: / or /dashboard</span>
+        </div>
+        <h2 class="slide-title">Page 1: Dashboard Overview</h2>
+        <p class="slide-subtitle">Gives an instant bird's-eye view of all catalog items, units, store branches, and covered regions.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="mockup-window">
+          <div class="mockup-bar">
+            <div>
+              <strong>Dashboard Overview</strong>
+              <span style="color:var(--subtle); margin-left:8px;">Drinkies Egypt catalog &amp; nationwide store operations summary</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <span class="mock-btn blue disabled" title="Disabled in read-only mode">+ Add Item 🔒</span>
+              <span class="mock-btn emerald disabled" title="Disabled in read-only mode">+ Add Branch 🔒</span>
+            </div>
+          </div>
+          <div style="padding:14px;" class="grid-4">
+            <div class="card blue" style="padding:12px;">
+              <div style="font-size:11.5px; font-weight:700; color:var(--blue-text);">TOTAL ITEMS (Click → /items)</div>
+              <div style="font-size:24px; font-weight:800; margin-top:2px;">109</div>
+            </div>
+            <div class="card" style="padding:12px; border-color:var(--indigo-border); background:var(--indigo-soft);">
+              <div style="font-size:11.5px; font-weight:700; color:var(--indigo);">TOTAL UNITS (Click → /items)</div>
+              <div style="font-size:24px; font-weight:800; margin-top:2px;">1,740</div>
+            </div>
+            <div class="card emerald" style="padding:12px;">
+              <div style="font-size:11.5px; font-weight:700; color:var(--emerald-text);">TOTAL BRANCHES (Click → /stores)</div>
+              <div style="font-size:24px; font-weight:800; margin-top:2px;">85</div>
+            </div>
+            <div class="card purple" style="padding:12px;">
+              <div style="font-size:11.5px; font-weight:700; color:var(--purple);">COVERED AREAS (Click → /stores)</div>
+              <div style="font-size:24px; font-weight:800; margin-top:2px;">10</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📋 What Works Here</h3>
+            <ul class="clean-list">
+              <li><strong>4 Clickable KPI Cards:</strong> Clicking any stat card jumps directly to its full list (<code>/items</code> or <code>/stores</code>).</li>
+              <li><strong>Recent Items &amp; Recent Branches Panels:</strong> Preview the latest 5 products and latest 5 branches with instant <strong>View</strong> buttons and <strong>View all →</strong> links.</li>
+            </ul>
+          </div>
+          <div class="card red">
+            <h3 style="color:var(--red-text);">🔒 Disabled on Dashboard</h3>
+            <ul class="clean-list">
+              <li>The top-right <strong>+ Add Item</strong> and <strong>+ Add Branch</strong> buttons are dimmed (50% opacity) with a blocked cursor (<code>Disabled in read-only mode</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Page 1: Dashboard</span>
+        <span>Slide 5 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 6: PAGES 2 & 3 — ITEMS INVENTORY & ITEM DETAILS              -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Pages 2 & 3: Items Inventory & Item Details">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill blue">5 • Page Tour: Items</span>
+          <span class="pill amber">Routes: /items &amp; /items/:id</span>
+        </div>
+        <h2 class="slide-title">Pages 2 &amp; 3: Items Inventory &amp; Item Details</h2>
+        <p class="slide-subtitle">Search across 109 products by name, code, or notes, sort in 5 ways, and view clean single-item cards.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="mockup-window">
+          <div class="mockup-bar">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="padding:5px 10px; border:1px solid var(--border); border-radius:7px; background:var(--slide-bg);">🔍 Search items by name, code, or comments... ✕</span>
+              <span style="padding:5px 10px; border:1px solid var(--border); border-radius:7px; background:var(--slide-bg);">⇅ Sort: Price Low → High ▾</span>
+            </div>
+            <span class="mock-btn blue disabled">+ Add Item 🔒</span>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Item Details</th>
+                <th>Price</th>
+                <th>Units</th>
+                <th>Alcohol %</th>
+                <th>Comments</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chateau de Granv. Red 750ml</strong><br/><span style="font-family:monospace; color:var(--subtle); font-size:11px;">45137</span></td>
+                <td><strong>$550.00</strong></td>
+                <td>6</td>
+                <td>12.5%</td>
+                <td class="italic-missing">missing</td>
+                <td style="text-align:right;">
+                  <span class="pill blue" style="padding:2px 8px;">👁 View (Active)</span>
+                  <span style="opacity:0.35; margin-left:6px;" title="Disabled">✏️ 🗑️</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="color:var(--blue);">📦 Items Table &amp; Item Details Features</h3>
+            <ul class="clean-list">
+              <li><strong>5 Sort Modes:</strong> Catalog Order, Name (A → Z), Price (Low → High), Price (High → Low), and Alcohol % (High → Low).</li>
+              <li><strong>Eye Icon → Item Details (<code>/items/:id</code>):</strong> Opens a clean card showing full item specs + Back arrow (<code>←</code>) to return.</li>
+              <li><strong>Graceful Missing Fields:</strong> Unrecorded fields show <em class="italic-missing">missing</em> without breaking calculations or sorting.</li>
+            </ul>
+          </div>
+          <div class="card red">
+            <h3 style="color:var(--red-text);">🔒 Disabled on Items Pages</h3>
+            <ul class="clean-list">
+              <li><strong>+ Add Item</strong> button at top-right of <code>/items</code>.</li>
+              <li><strong>Pencil (Edit)</strong> &amp; <strong>Trash (Delete)</strong> icons in every table row.</li>
+              <li><strong>Edit</strong> button at top-right of the <strong>Item Details</strong> page.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Pages 2 &amp; 3: Items Catalog</span>
+        <span>Slide 6 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 7: PAGES 4 & 5 — STORES LIST & BRANCH DETAILS                -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Pages 4 & 5: Stores Directory & Branch Details">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill emerald">6 • Page Tour: Branches</span>
+          <span class="pill amber">Routes: /stores &amp; /stores/:id</span>
+        </div>
+        <h2 class="slide-title">Pages 4 &amp; 5: Branches Directory &amp; Branch Details</h2>
+        <p class="slide-subtitle">Filter 85 stores by city/governorate, search by manager or street, call supervisors, and view street pins.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-60-40">
+          <div class="card">
+            <h3 style="color:var(--emerald);">🏬 Stores Grid (<code>/stores</code>)</h3>
+            <ul class="clean-list">
+              <li><strong>Area Dropdown Filter:</strong> Filter by region with exact counts — <em>Alexandria (33)</em>, <em>Cairo (15)</em>, <em>North Coast (7)</em>, <em>Gharbiya (6)</em>, <em>Giza (6)</em>, <em>Hurghada (3)</em>, <em>El Sharkya (2)</em>, plus <em>Unassigned (10)</em>.</li>
+              <li><strong>Smart 8-Field Search:</strong> Matches branch name, English/Arabic street address, area, comments, AND <strong>Area Manager or Regional Manager name &amp; phone number</strong>!</li>
+              <li><strong>Rich Store Cards:</strong> Each card previews address, work hours, min. order, delivery fees, both managers, and area pills.</li>
+            </ul>
+          </div>
+
+          <div class="card emerald">
+            <h3 style="color:var(--emerald-text);">📍 Branch Details (<code>/stores/:id</code>)</h3>
+            <ul class="clean-list">
+              <li>Opens via the <strong>Eye icon (👁)</strong> on any branch card.</li>
+              <li><strong>Click-to-Call Links:</strong> Tap an Area or Regional Manager's phone number (<code>tel:</code>) to call right away.</li>
+              <li><strong>Interactive Street Map (Leaflet):</strong> Displays an exact OpenStreetMap pin for the <strong>52 branches</strong> with GPS coordinates + <strong>"Open Pin in Google Maps"</strong> button.</li>
+              <li><strong>🔒 Disabled:</strong> <code>+ Add Branch</code>, card Edit/Delete icons, and Branch Details <code>Edit</code> button.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Pages 4 &amp; 5: Branches &amp; Stores</span>
+        <span>Slide 7 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 8: PAGE 6 — NATIONWIDE MAP                                   -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Page 6: Nationwide Branch Locations Map (/map)">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill purple">7 • Page Tour: Map</span>
+          <span class="pill emerald">100% Active Page (No Disabled Buttons)</span>
+        </div>
+        <h2 class="slide-title">Page 6: Nationwide Branch Locations Map (<code>/map</code>)</h2>
+        <p class="slide-subtitle">Explore all pinned Drinkies Egypt locations together on an interactive Google My Maps view.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="color:var(--purple);">🗺️ Key Features on <code>/map</code></h3>
+            <ul class="clean-list">
+              <li><strong>Embedded 620px Google Map:</strong> Pan across Egypt, zoom into neighborhoods, and click store pins right inside the app.</li>
+              <li><strong>"Open Full Map" Button (Top Right):</strong> Launches the official Drinkies Egypt Google My Maps viewer in a new browser tab for full-screen exploration and directions.</li>
+              <li><strong>Fully Unlocked:</strong> Every control on the Map page works in Read-Only mode.</li>
+            </ul>
+          </div>
+
+          <div class="card purple">
+            <h3 style="color:var(--purple);">🧭 Which Map Should You Use?</h3>
+            <ul class="clean-list">
+              <li><strong>Use Top Bar <code>Map</code> (<code>/map</code>):</strong> When you want to see which branches exist across an entire city or region visually.</li>
+              <li><strong>Use <code>Stores</code> → 👁 Branch Details Map:</strong> When you need a specific branch's written Arabic/English address and manager phone number alongside its street pin.</li>
+              <li><strong>Internet Tip:</strong> Live map tiles require an active internet connection.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Page 6: Branch Locations Map</span>
+        <span>Slide 8 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 9: HIGHLIGHT — DISABLED FEATURES IN CURRENT VERSION          -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Highlighted: Disabled Features in Current Version">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill red">8 • Important Highlight</span>
+          <span class="pill amber">src/config.js → IS_READ_ONLY = true</span>
+        </div>
+        <h2 class="slide-title">Highlighted: All Disabled Features in the Current Version</h2>
+        <p class="slide-subtitle">To protect official catalog and branch data from accidental edits or deletions, all write actions are locked.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card red">
+            <span class="pill red" style="margin-bottom:8px;">🔒 DISABLED #1</span>
+            <h3>Adding New Items</h3>
+            <p>The blue <strong>+ Add Item</strong> button on both <strong>Dashboard</strong> and <strong>Items Inventory</strong> is faded and unclickable.</p>
+          </div>
+
+          <div class="card red">
+            <span class="pill red" style="margin-bottom:8px;">🔒 DISABLED #2</span>
+            <h3>Adding New Branches</h3>
+            <p>The green <strong>+ Add Branch</strong> button on both <strong>Dashboard</strong> and <strong>Stores</strong> is faded and unclickable.</p>
+          </div>
+
+          <div class="card red">
+            <span class="pill red" style="margin-bottom:8px;">🔒 DISABLED #3</span>
+            <h3>Editing Items</h3>
+            <p>The <strong>Pencil (✏️)</strong> icon in every item row and the <strong>Edit</strong> button inside <strong>Item Details</strong> are locked.</p>
+          </div>
+
+          <div class="card red">
+            <span class="pill red" style="margin-bottom:8px;">🔒 DISABLED #4</span>
+            <h3>Editing Branches</h3>
+            <p>The <strong>Pencil (✏️)</strong> icon on every branch card and the <strong>Edit</strong> button inside <strong>Branch Details</strong> are locked.</p>
+          </div>
+
+          <div class="card red">
+            <span class="pill red" style="margin-bottom:8px;">🔒 DISABLED #5</span>
+            <h3>Deleting Items &amp; Branches</h3>
+            <p>The red <strong>Trash (🗑️)</strong> icons on item rows and store cards are disabled, and Redux delete actions are blocked.</p>
+          </div>
+
+          <div class="card red">
+            <span class="pill red" style="margin-bottom:8px;">🔒 DISABLED #6</span>
+            <h3>Create / Edit Form Pages</h3>
+            <p>Opening <code>/items/new</code> or <code>/stores/new</code> directly via URL still locks all inputs, the <strong>Save</strong> button, and JSON file saving.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Disabled Features Summary</span>
+        <span>Slide 9 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 10: HOW TO VIEW ITEMS CORRECTLY                              -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="How to Use Correctly: Viewing Items">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill blue">9 • Step-by-Step Guide: Items</span>
+          <span class="pill emerald">Recommended Workflow</span>
+        </div>
+        <h2 class="slide-title">How to Use the Project Correctly: Viewing Items</h2>
+        <p class="slide-subtitle">Follow this 4-step workflow to look up prices, codes, pack sizes, and alcohol % accurately.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <span class="step-num" style="background:var(--blue);">STEP 1</span>
+            <h3>Go to Items</h3>
+            <p>Click <strong>Items</strong> in the top bar — or click the <strong>Total Items (109)</strong> or <strong>Total Units (1,740)</strong> card on the Dashboard.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" style="background:var(--blue);">STEP 2</span>
+            <h3>Search Instantly</h3>
+            <p>Type a drink name (e.g. <code>Chateau</code>), an exact Item Code (e.g. <code>45137</code>), or a keyword from comments.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" style="background:var(--blue);">STEP 3</span>
+            <h3>Sort Results</h3>
+            <p>Use the <strong>Sort dropdown</strong> to rank matching items by <em>Price Low → High</em>, <em>High → Low</em>, <em>Name A → Z</em>, or <em>Alcohol %</em>.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" style="background:var(--blue);">STEP 4</span>
+            <h3>Click the Eye (👁)</h3>
+            <p>Click the blue <strong>Eye icon</strong> on the right of the row to view the full Item Details card (skip the faded Pencil &amp; Trash icons).</p>
+          </div>
+        </div>
+
+        <div class="card blue">
+          <h3 style="color:var(--blue-text); margin-bottom:6px;">💡 Helpful Tips When Viewing Items</h3>
+          <ul class="clean-list">
+            <li><strong>Resetting your search:</strong> Always click the <code>✕</code> button inside the search bar to bring back all <strong>109 catalog items</strong>.</li>
+            <li><strong>Understanding <em>"missing"</em>:</strong> 4 items currently have blank units or alcohol % in the data file — when you sort by price or alcohol %, the app automatically places missing values at the bottom so real numbers come first.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • User Guide: Viewing Items</span>
+        <span>Slide 10 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 11: HOW TO VIEW BRANCHES CORRECTLY                           -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="How to Use Correctly: Viewing Branches">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill emerald">10 • Step-by-Step Guide: Branches</span>
+          <span class="pill emerald">Recommended Workflow</span>
+        </div>
+        <h2 class="slide-title">How to Use the Project Correctly: Viewing Branches</h2>
+        <p class="slide-subtitle">Follow this 4-step workflow to find stores by area, look up manager contacts, and open Google Maps directions.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card">
+            <span class="step-num" style="background:var(--emerald);">STEP 1</span>
+            <h3>Go to Stores</h3>
+            <p>Click <strong>Stores</strong> in the top bar — or click <strong>Total Branches (85)</strong> or <strong>Covered Areas (10)</strong> on the Dashboard.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" style="background:var(--emerald);">STEP 2</span>
+            <h3>Pick an Area</h3>
+            <p>Select a region from the <strong>Area dropdown</strong> (e.g. <code>Alexandria (33)</code> or <code>Cairo (15)</code>) to narrow down the cards.</p>
+          </div>
+          <div class="card">
+            <span class="step-num" style="background:var(--emerald);">STEP 3</span>
+            <h3>Search Smartly</h3>
+            <p>Type a branch name, English or Arabic street name, <strong>or a Manager's name / phone number</strong> to see all their stores!</p>
+          </div>
+          <div class="card">
+            <span class="step-num" style="background:var(--emerald);">STEP 4</span>
+            <h3>Open Eye (👁) &amp; Map</h3>
+            <p>Click the <strong>Eye icon</strong> on the store card to view full details, tap manager phone numbers to call, or click <strong>Open Pin in Google Maps</strong>.</p>
+          </div>
+        </div>
+
+        <div class="card emerald">
+          <h3 style="color:var(--emerald-text); margin-bottom:6px;">💡 Key Tips So You Never Miss a Branch</h3>
+          <ul class="clean-list">
+            <li><strong>Reset Area Filter to "All Areas (85)":</strong> Search and Area Filter work together! If you filter to <em>Cairo</em> and search for <em>Tanta</em>, 0 results will appear until you switch back to <strong>All Areas (85)</strong>.</li>
+            <li><strong>Branches without map pins:</strong> 52 branches display an interactive street pin; the other 33 display a clear message (<em>"No coordinates provided"</em>) while still showing full written addresses and manager contacts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • User Guide: Viewing Branches</span>
+        <span>Slide 11 of 12</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 12: QUICK CHEAT SHEET & ADMIN NOTE                           -->
+    <!-- ================================================================== -->
+    <section class="slide" data-title="Quick Reference Cheat Sheet">
+      <div class="slide-top">
+        <div class="meta-row">
+          <span class="pill indigo">11 • Summary Cheat Sheet</span>
+          <span class="pill amber">One-Page Team Reference</span>
+        </div>
+        <h2 class="slide-title">Quick Reference Cheat Sheet &amp; Future Admin Note</h2>
+        <p class="slide-subtitle">A quick recap of best practices for daily users and how developers can unlock editing later.</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card emerald">
+            <h3 style="color:var(--emerald-text);">✅ DO — Best Practices</h3>
+            <ul class="clean-list">
+              <li>Click the <strong>Eye icon (👁)</strong> or <strong>View</strong> pill to inspect any Item or Branch.</li>
+              <li>Click <code>✕</code> in Search and reset <strong>All Areas (85)</strong> before starting a new lookup.</li>
+              <li>Search Stores by <strong>Area/Regional Manager name or phone</strong> to audit a manager's branches.</li>
+              <li>Use <strong>Dark / Light Mode</strong> in the header for comfortable viewing day or night.</li>
+            </ul>
+          </div>
+
+          <div class="card red">
+            <h3 style="color:var(--red-text);">🚫 AVOID — Common Pitfalls</h3>
+            <ul class="clean-list">
+              <li>Don't worry about faded <strong>+ Add</strong>, <strong>Pencil (✏️)</strong>, or <strong>Trash (🗑️)</strong> buttons — they are locked on purpose.</li>
+              <li>Don't close the Terminal window while running <code>Start App.command</code> or <code>start.bat</code>.</li>
+              <li>Don't treat <em>"missing"</em> labels as bugs — they simply mark empty cells in the source data.</li>
+              <li>Don't use map views offline — keep internet active so Google/Leaflet map tiles load.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="background:#0f172a; border-color:#334155; color:#f8fafc;">
+          <h3 style="color:#34d399; margin-bottom:6px;">🛠️ Developer / Admin Note (How to Re-Enable Editing in a Future Version)</h3>
+          <p style="color:#cbd5e1;">
+            Whenever the team wants to add, edit, or delete items and branches locally, open <code style="background:#1e293b; color:#6ee7b7; border-color:#334155;">src/config.js</code> and change <code style="background:#1e293b; color:#fcd34d; border-color:#334155;">export const IS_READ_ONLY = true;</code> to <code style="background:#1e293b; color:#6ee7b7; border-color:#334155;">false</code>. Running locally via Vite will immediately unlock all forms and save changes straight into <code style="background:#1e293b; color:#e2e8f0; border-color:#334155;">src/data/items.json</code> and <code style="background:#1e293b; color:#e2e8f0; border-color:#334155;">src/data/branches.json</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Drinkies Egypt • Thank You!</span>
+        <span>Slide 12 of 12</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide Overview Jump Drawer -->
+  <div class="overview-backdrop" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+    <div class="overview-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; font-size:18px;">Jump to Any Slide (12 Slides)</h3>
+        <button class="ctrl-btn" onclick="toggleOverview()">✕ Close</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counterEl = document.getElementById('slideCounter');
+    const progressEl = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const themeBtn = document.getElementById('themeBtn');
+    let current = 0;
+
+    function renderOverview() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'overview-item' + (idx === current ? ' current' : '');
+        btn.innerHTML = '<div class="num">Slide ' + (idx + 1) + '</div><div class="ttl">' + (s.dataset.title || ('Slide ' + (idx + 1))) + '</div>';
+        btn.onclick = () => { goToSlide(idx); toggleOverview(false); };
+        overviewGrid.appendChild(btn);
+      });
+    }
+
+    function goToSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counterEl.textContent = (current + 1) + ' / ' + slides.length;
+      progressEl.style.width = (((current + 1) / slides.length) * 100).toFixed(2) + '%';
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeSlide(delta) {
+      goToSlide(current + delta);
+    }
+
+    function toggleOverview(force) {
+      const open = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+      if (open) renderOverview();
+      overviewModal.classList.toggle('open', open);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
+        toggleOverview(false);
+        return;
+      }
+      if (overviewModal.classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(slides.length - 1);
+      } else if (e.key === 'g' || e.key === 'G') {
+        toggleOverview();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    goToSlide(0);
+  </script>
+</body>
+</html>
