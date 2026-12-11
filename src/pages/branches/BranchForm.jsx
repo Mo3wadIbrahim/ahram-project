@@ -49,6 +49,9 @@ function getInitialBranchState(existingBranch) {
   };
 }
 
+const inputClasses =
+  'mt-1 block w-full border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 rounded-lg shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-colors';
+
 function BranchFormContent({ id }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -121,89 +124,95 @@ function BranchFormContent({ id }) {
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link to="/stores" className="text-gray-500 hover:text-gray-700">
+          <Link to="/stores" className="text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 transition-colors">
             <ArrowLeft className="w-6 h-6" />
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
             {isEdit ? 'Edit Branch' : 'Create New Branch'}
           </h1>
         </div>
       </div>
 
-      <div className="bg-white shadow rounded-lg p-6">
+      <div className="bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm rounded-xl p-6 transition-colors">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-gray-700">Branch Name</label>
-              <input type="text" name="branchName" required placeholder="missing" value={formData.branchName} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="branchName" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Branch Name</label>
+              <input id="branchName" type="text" name="branchName" required placeholder="missing" value={formData.branchName} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Work Time</label>
-              <input type="text" name="workTime" placeholder="e.g. 10:00 AM - 2:00 AM (or leave empty if missing)" value={formData.workTime} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="workTime" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Work Time</label>
+              <input id="workTime" type="text" name="workTime" placeholder="e.g. 10:00 AM - 2:00 AM (or leave empty if missing)" value={formData.workTime} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">Address</label>
-              <input type="text" name="address" placeholder="missing" value={formData.address} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="address" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Address</label>
+              <input id="address" type="text" name="address" placeholder="missing" value={formData.address} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">Area (Comma separated)</label>
-              <input type="text" name="area" placeholder="e.g. Cairo, Alexandria (or leave empty if missing)" value={formData.area} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="area" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Area (Comma separated)</label>
+              <input id="area" type="text" name="area" placeholder="e.g. Cairo, Alexandria (or leave empty if missing)" value={formData.area} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Minimum Order ($)</label>
-              <input type="number" step="0.01" min="0" name="minimumOrder" placeholder="missing" value={formData.minimumOrder} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="minimumOrder" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Minimum Order ($)</label>
+              <input id="minimumOrder" type="number" step="0.01" min="0" name="minimumOrder" placeholder="missing" value={formData.minimumOrder} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Delivery Fees ($)</label>
-              <input type="number" step="0.01" min="0" name="deliveryFees" placeholder="missing" value={formData.deliveryFees} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="deliveryFees" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Delivery Fees ($)</label>
+              <input id="deliveryFees" type="number" step="0.01" min="0" name="deliveryFees" placeholder="missing" value={formData.deliveryFees} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Area Manager Name</label>
-              <input type="text" name="areaManager.name" placeholder="missing" value={formData.areaManager.name} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="areaManagerName" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Area Manager Name</label>
+              <input id="areaManagerName" type="text" name="areaManager.name" placeholder="missing" value={formData.areaManager.name} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Area Manager Number</label>
-              <input type="tel" name="areaManager.number" placeholder="missing" value={formData.areaManager.number} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="areaManagerNumber" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Area Manager Number</label>
+              <input id="areaManagerNumber" type="tel" name="areaManager.number" placeholder="missing" value={formData.areaManager.number} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Regional Manager Name</label>
-              <input type="text" name="regionalManager.name" placeholder="missing" value={formData.regionalManager.name} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="regionalManagerName" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Regional Manager Name</label>
+              <input id="regionalManagerName" type="text" name="regionalManager.name" placeholder="missing" value={formData.regionalManager.name} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Regional Manager Number</label>
-              <input type="tel" name="regionalManager.number" placeholder="missing" value={formData.regionalManager.number} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="regionalManagerNumber" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Regional Manager Number</label>
+              <input id="regionalManagerNumber" type="tel" name="regionalManager.number" placeholder="missing" value={formData.regionalManager.number} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Latitude (for Map)</label>
-              <input type="number" step="any" name="lat" placeholder="missing" value={formData.lat} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="lat" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Latitude (for Map)</label>
+              <input id="lat" type="number" step="any" name="lat" placeholder="missing" value={formData.lat} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Longitude (for Map)</label>
-              <input type="number" step="any" name="lng" placeholder="missing" value={formData.lng} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" />
+              <label htmlFor="lng" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Longitude (for Map)</label>
+              <input id="lng" type="number" step="any" name="lng" placeholder="missing" value={formData.lng} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-gray-700">Comments</label>
-              <textarea name="comments" rows={3} placeholder="missing" value={formData.comments} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm"></textarea>
+              <label htmlFor="branchComments" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Comments</label>
+              <textarea id="branchComments" name="comments" rows={3} placeholder="missing" value={formData.comments} onChange={handleChange} className={inputClasses} />
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
-            <Link to="/stores" className="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-slate-800">
+            <Link
+              to="/stores"
+              className="px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+            >
               Cancel
             </Link>
-            <button type="submit" className="inline-flex justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700">
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer"
+            >
               <Save className="w-4 h-4 mr-2" /> Save Branch
             </button>
           </div>
