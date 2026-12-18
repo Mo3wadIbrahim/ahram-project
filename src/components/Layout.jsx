@@ -4,17 +4,17 @@ import Header from './Header';
 import Footer from './Footer';
 
 function getPageTitle(pathname) {
-  if (pathname === '/' || pathname === '/dashboard') return 'Dashboard — Drinkies Egypt';
-  if (pathname === '/items/new') return 'New Item — Drinkies Egypt';
-  if (pathname.startsWith('/items/edit/')) return 'Edit Item — Drinkies Egypt';
-  if (pathname.startsWith('/items/')) return 'Item Details — Drinkies Egypt';
-  if (pathname === '/items') return 'Items Inventory — Drinkies Egypt';
-  if (pathname === '/stores/new') return 'New Branch — Drinkies Egypt';
-  if (pathname.startsWith('/stores/edit/')) return 'Edit Branch — Drinkies Egypt';
-  if (pathname.startsWith('/stores/')) return 'Branch Details — Drinkies Egypt';
-  if (pathname === '/stores') return 'Branches & Stores — Drinkies Egypt';
-  if (pathname === '/map') return 'Branch Locations Map — Drinkies Egypt';
-  return 'Drinkies Egypt';
+  if (pathname === '/' || pathname === '/dashboard') return 'Dashboard — Drinkies Hub';
+  if (pathname === '/items/new') return 'New Item — Drinkies Hub';
+  if (pathname.startsWith('/items/edit/')) return 'Edit Item — Drinkies Hub';
+  if (pathname.startsWith('/items/')) return 'Item Details — Drinkies Hub';
+  if (pathname === '/items') return 'Items Inventory — Drinkies Hub';
+  if (pathname === '/stores/new') return 'New Branch — Drinkies Hub';
+  if (pathname.startsWith('/stores/edit/')) return 'Edit Branch — Drinkies Hub';
+  if (pathname.startsWith('/stores/')) return 'Branch Details — Drinkies Hub';
+  if (pathname === '/stores') return 'Branches & Stores — Drinkies Hub';
+  if (pathname === '/map') return 'Branch Locations Map — Drinkies Hub';
+  return 'Drinkies Hub';
 }
 
 export default function Layout() {

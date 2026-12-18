@@ -72,7 +72,7 @@ export default function Dashboard() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
           <p className="text-sm text-gray-500 dark:text-slate-400 mt-0.5">
-            Drinkies Egypt catalog &amp; nationwide store operations summary
+            Drinkies Hub catalog &amp; nationwide store operations summary
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

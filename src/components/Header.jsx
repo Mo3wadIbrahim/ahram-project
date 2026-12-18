@@ -44,7 +44,7 @@ export default function Header() {
                 <span className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
                   <Store className="h-6 w-6" />
                 </span>
-                <span className="text-gray-900 dark:text-white tracking-tight">Drinkies Egypt</span>
+                <span className="text-gray-900 dark:text-white tracking-tight">Drinkies Hub</span>
               </Link>
             </div>
             <nav className="hidden sm:ml-8 sm:flex sm:space-x-6" aria-label="Main navigation">

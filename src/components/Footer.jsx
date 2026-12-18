@@ -10,7 +10,7 @@ export default function Footer() {
           </div>
           <div className="mt-4 md:mt-0 md:order-1">
             <p className="text-center text-sm text-gray-500 dark:text-slate-400 font-semibold">
-              Drinkies Egypt &middot; TM 2026 &copy;Ramy Samih - All Rights Reserved
+              Drinkies Hub &middot; TM 2026 &copy;Ramy Samih - All Rights Reserved
             </p>
           </div>
         </div>

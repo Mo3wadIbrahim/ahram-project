@@ -11,7 +11,7 @@ export default function MapPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Store className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Drinkies Egypt Branch Locations</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Drinkies Hub Branch Locations</h1>
         </div>
         <a
           href={MAP_VIEW_URL}
@@ -32,7 +32,7 @@ export default function MapPage() {
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Drinkies Egypt Branch Locations Map"
+          title="Drinkies Hub Branch Locations Map"
         />
       </div>
     </div>
