@@ -118,13 +118,13 @@ export default function BranchDetail() {
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500 dark:text-slate-400">Minimum Order</dt>
                 <dd className="mt-1 text-sm text-gray-900 dark:text-slate-100 sm:mt-0 sm:col-span-2">
-                  {isNumericValue(branch.minimumOrder) ? `$${Number(branch.minimumOrder).toFixed(2)}` : 'missing'}
+                  {isNumericValue(branch.minimumOrder) ? `EGP ${Number(branch.minimumOrder).toFixed(2)}` : 'missing'}
                 </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                 <dt className="text-sm font-medium text-gray-500 dark:text-slate-400">Delivery Fees</dt>
                 <dd className="mt-1 text-sm text-gray-900 dark:text-slate-100 sm:mt-0 sm:col-span-2">
-                  {isNumericValue(branch.deliveryFees) ? `$${Number(branch.deliveryFees).toFixed(2)}` : 'missing'}
+                  {isNumericValue(branch.deliveryFees) ? `EGP ${Number(branch.deliveryFees).toFixed(2)}` : 'missing'}
                 </dd>
               </div>
               <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">

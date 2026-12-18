@@ -157,7 +157,7 @@ export default function Dashboard() {
                     <p className="text-sm font-medium text-gray-900 dark:text-slate-100 truncate">{item.itemName}</p>
                     <p className="text-sm text-gray-500 dark:text-slate-400 truncate">
                       {item.itemCode} &middot;{' '}
-                      {isNumericValue(item.itemPrice) ? `$${Number(item.itemPrice).toFixed(2)}` : 'Price: missing'} &middot;{' '}
+                      {isNumericValue(item.itemPrice) ? `EGP ${Number(item.itemPrice).toFixed(2)}` : 'Price: missing'} &middot;{' '}
                       {isNumericValue(item.units) ? `${item.units} units` : 'Units: missing'}
                     </p>
                   </div>

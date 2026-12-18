@@ -160,12 +160,12 @@ function BranchFormContent({ id }) {
             </div>
 
             <div>
-              <label htmlFor="minimumOrder" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Minimum Order ($)</label>
+              <label htmlFor="minimumOrder" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Minimum Order (EGP)</label>
               <input id="minimumOrder" type="number" step="0.01" min="0" name="minimumOrder" placeholder="missing" value={formData.minimumOrder} onChange={handleChange} className={inputClasses} />
             </div>
 
             <div>
-              <label htmlFor="deliveryFees" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Delivery Fees ($)</label>
+              <label htmlFor="deliveryFees" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Delivery Fees (EGP)</label>
               <input id="deliveryFees" type="number" step="0.01" min="0" name="deliveryFees" placeholder="missing" value={formData.deliveryFees} onChange={handleChange} className={inputClasses} />
             </div>
 

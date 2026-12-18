@@ -207,9 +207,9 @@ export default function BranchesList() {
                   </p>
                   <p>
                     <strong className="text-gray-800 dark:text-slate-200">Min. Order:</strong>{' '}
-                    {isNumericValue(branch.minimumOrder) ? `$${Number(branch.minimumOrder).toFixed(2)}` : 'missing'} &middot;{' '}
+                    {isNumericValue(branch.minimumOrder) ? `EGP ${Number(branch.minimumOrder).toFixed(2)}` : 'missing'} &middot;{' '}
                     <strong className="text-gray-800 dark:text-slate-200">Delivery:</strong>{' '}
-                    {isNumericValue(branch.deliveryFees) ? `$${Number(branch.deliveryFees).toFixed(2)}` : 'missing'}
+                    {isNumericValue(branch.deliveryFees) ? `EGP ${Number(branch.deliveryFees).toFixed(2)}` : 'missing'}
                   </p>
                   <p>
                     <strong className="text-gray-800 dark:text-slate-200">Area Manager:</strong> {formatManager(branch.areaManager)}

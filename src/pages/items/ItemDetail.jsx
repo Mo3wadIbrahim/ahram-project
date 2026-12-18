@@ -59,7 +59,7 @@ export default function ItemDetail() {
             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
               <dt className="text-sm font-medium text-gray-500 dark:text-slate-400">Price</dt>
               <dd className="mt-1 text-sm text-gray-900 dark:text-slate-100 sm:mt-0 sm:col-span-2">
-                {isNumericValue(item.itemPrice) ? `$${Number(item.itemPrice).toFixed(2)}` : 'missing'}
+                {isNumericValue(item.itemPrice) ? `EGP ${Number(item.itemPrice).toFixed(2)}` : 'missing'}
               </dd>
             </div>
             <div className="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">

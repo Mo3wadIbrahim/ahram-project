@@ -146,7 +146,7 @@ export default function ItemsList() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-slate-100">
                     {isNumericValue(item.itemPrice) ? (
-                      `$${Number(item.itemPrice).toFixed(2)}`
+                      `EGP ${Number(item.itemPrice).toFixed(2)}`
                     ) : (
                       <span className="text-gray-400 dark:text-slate-500 italic font-normal">missing</span>
                     )}

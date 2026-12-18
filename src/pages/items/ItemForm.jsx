@@ -103,7 +103,7 @@ function ItemFormContent({ id }) {
 
             <div className="sm:col-span-2 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-3">
               <div>
-                <label htmlFor="itemPrice" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Price ($)</label>
+                <label htmlFor="itemPrice" className="block text-sm font-medium text-gray-700 dark:text-slate-300">Price (EGP)</label>
                 <input id="itemPrice" type="number" step="0.01" min="0" name="itemPrice" placeholder="missing" value={formData.itemPrice} onChange={handleChange} className={inputClasses} />
               </div>
 
